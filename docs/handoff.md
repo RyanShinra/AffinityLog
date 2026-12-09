@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-11-14**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-09**.
 
 ## How to keep this file honest
 
@@ -21,7 +21,21 @@ cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-11
 
 **Gate: the arc review comes first** (`docs/deck/arc.md`). The audience and the read-alone format
 are decided. Decided: thesis plus method, with the method named up front, and a teaser on the cover
-rather than a cold open. Next: where the method goes and how it's worded. Rows 3, 5 and 6 wait on the arc, because they may move or merge.
+rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
+may move or merge.
+
+**In flight: the "how" sentence on the cover.** The method goes in the cover's "How the work split"
+block, replacing its last line ("as much a learning experience as it was a functional design",
+which reads as coursework). Three drafts, owner to pick:
+- **A (recommended):** "I found the problem above by widening a demo page from three candidates to
+  nine, which was supposed to be a mechanical change, and reading what came back." States the fact,
+  lets the reader draw the conclusion.
+- **B:** opens on the pattern ("Most of what's in here turned up by running something against the
+  real data and reading the output."), then A's instance. More honest about the habit, but leads
+  with a summary.
+- **C:** short. "The problem above turned up when I widened a demo page from three candidates to
+  nine and read the results."
+Not applied. Watch the fit: the cover is already near the 824px content height after the teaser.
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
