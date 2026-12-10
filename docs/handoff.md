@@ -24,7 +24,7 @@ are decided. Decided: thesis plus method, with the method named up front, and a 
 rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
 may move or merge.
 
-**In flight: the cover text is rewritten, and it overflows (WIP).** Both cover paragraphs were
+**In flight: the cover text is rewritten and fits; republish next.** Both cover paragraphs were
 reworked together on 2026-12-09 and are in `cover.html`, **not yet republished**. The drafts A/B/C
 were dropped in favor of the owner's own rewrite, then fact-checked against git:
 - The schema predates the three-candidate demo page (migration 003 on 07-13, the page on 07-17), so
@@ -33,10 +33,12 @@ were dropped in favor of the owner's own rewrite, then fact-checked against git:
 - "external API" was dropped: next to slide 2 it reads as Bio Discovery's API. The demo page reads
   the view directly (`app/routers/demo.py:108`); GraphQL is a sibling, not its feed.
 - The method now lives in the "How the work split" block, as "a supposedly mechanical change".
+**Fit: resolved by width, not by cutting (2026-12-10).** The rewrite measured 866px against 824.
+Both paragraphs were set at `width:1300px` inside the 1728px content box; widening them to 1400px
+takes a line off each, and the cover now measures 778px, 46px spare (rendered in Archivo). The
+trade is line length: the 34px paragraph now runs about 90 characters a line, the upper end of
+comfortable. Next: republish, following the loop in `docs/deck/README.md`.
 
-**Blocking: it measures 866px against 824** (rendered in Archivo, 2026-12-09), 42px over; the first
-paragraph gained a line. First cuts to try: "a supposedly mechanical change" or "and it reshaped the
-schema". Owner decides which. Republish only once it fits.
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
