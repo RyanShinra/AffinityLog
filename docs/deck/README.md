@@ -103,6 +103,23 @@ the reassurance they look like — the catalog was derived from this corpus, so 
 artifacts of how it was built. Keep that caveat if the slide is ever rewritten; without it the slide
 overclaims.
 
+**ipTM measures one thing; what it means changes (decided 2026-12-10).** ipTM is always the model's
+confidence that separate chains were placed correctly against each other. What that placement
+*means* depends on which chains were folded. So the deck says ipTM **means** three different things
+(slide 8's title, slide 10's "which of the three meanings") and never that it **measures** three
+different things. Use "placement confidence", never "binding": Boltz-2 gives no binding number for
+an antibody.
+
+**The analogy is the basketball, everywhere.** One hand, nothing to grip; left hand meeting right;
+both hands holding a basketball. It replaced an earlier "hand in a catcher's glove". Slide 8's
+panels use it; anything new should too.
+
+**Slide 13 shows display names ahead of the code.** Its three labels are the revised ones
+("HER2–antibody placement confidence", "Heavy–light arm placement confidence", "No-interface
+placement confidence"), and a footnote says the catalog still uses the earlier names. That makes it
+the one slide that is not the API's real output. When `seed/catalog.json` is revised, regenerate the
+output, check it matches, and delete the footnote.
+
 ---
 
 ## Open editorial items

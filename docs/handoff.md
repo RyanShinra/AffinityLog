@@ -47,12 +47,13 @@ The title pass itself is done (commit `57a8487`). It turned up these follow-ups,
   as agreed, and all sixteen were applied. If four were meant to wait, they need reverting.
 - **"HER2 binding confidence" is the product's own wording, not just the deck's** (found 2026-11-14).
   It is the catalog `display_name` for `boltz2.protein_iptm` on a complex (`seed/catalog.json:122`),
-  so the API serves it, and *query* (13) shows it because that is the real output. It is also in
-  `README.md`, migration 005's docstring, `docs/scoreentry-plan.md` and six test files. *corpus*
-  (5) now says ipTM instead (`9414538`), so 13 is the one slide left saying "binding", while 7 says
-  "placement". A candidate name: "Antibody–target placement confidence", with no "HER2", because on
-  a three-chain fold ipTM is averaged over the heavy–light interface too. Renaming it is a catalog
-  data change: a decision for the owner, not a deck edit. The seeder is idempotent, but check whether it
+  so the API serves it, and *query* (13) showed it as real output until the deck moved ahead. It is also in
+  `README.md`, migration 005's docstring, `docs/scoreentry-plan.md` and six test files.
+  **Decided 2026-12-10: rename all three to share "placement confidence"**: "HER2–antibody",
+  "Heavy–light arm" and "No-interface" placement confidence. The deck already shows them, with a
+  footnote saying the catalog lags (`docs/deck/README.md`, "Slide 13 shows display names ahead of the
+  code"). Still to do, in code: `seed/catalog.json`, the tests asserting the old names (Claude's),
+  then regenerate slide 13 and drop its footnote. The seeder is idempotent, but check whether it
   updates `display_name` on an existing row or only inserts.
 - **"The meaningless ones score highest" is half true: it is three, not five** (checked against
   the exports 2026-11-14). Sorted by `boltz2.protein_iptm`: the three H/L pairs (0.948–0.962) rank
