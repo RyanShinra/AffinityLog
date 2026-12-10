@@ -81,6 +81,7 @@ Not active right now. Listed so a cold session knows they exist. Each home doc h
 | Ingest published external antibody data | `docs/published-data-goal.md` | Stretch goal, not started |
 | Load the ESM2 pair (runs 9, 10) | `experiment_results/load_experiment_results.py` docstring; *predicted-property* slide | Deliberately "not yet" |
 | Rebuild tombstoned files | `CLAUDE.md`, "Tombstoned" | Not started |
+| Make every loader idempotent: re-running converges, never duplicates or skips | This row; slide 2 (*no-api*) states it as a goal | Not started. Seeders converge already. `experiment_results/load_experiment_results.py` *skips* any file whose basename is loaded, so a corrected re-export is never imported. `scripts/load_experiment.py` and `load_csv` have no guard, and `experiments` has no unique key, so a second run duplicates. Design first, owner's call |
 
 ---
 
