@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-09**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-10**.
 
 ## How to keep this file honest
 
@@ -24,8 +24,8 @@ are decided. Decided: thesis plus method, with the method named up front, and a 
 rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
 may move or merge.
 
-**In flight: the cover text is rewritten and fits; republish next.** Both cover paragraphs were
-reworked together on 2026-12-09 and are in `cover.html`, **not yet republished**. The drafts A/B/C
+**Done, pending a cold read: the cover rewrite is published.** Both cover paragraphs were
+reworked together on 2026-12-09 and republished 2026-12-10 (version `1796917323-0971`). The drafts A/B/C
 were dropped in favor of the owner's own rewrite, then fact-checked against git:
 - The schema predates the three-candidate demo page (migration 003 on 07-13, the page on 07-17), so
   "designed from three candidates" was wrong; the page was widened to the nine with structures, not
@@ -37,12 +37,14 @@ were dropped in favor of the owner's own rewrite, then fact-checked against git:
 Both paragraphs were set at `width:1300px` inside the 1728px content box; widening them to 1400px
 takes a line off each, and the cover now measures 778px, 46px spare (rendered in Archivo). The
 trade is line length: the 34px paragraph now runs about 90 characters a line, the upper end of
-comfortable. Next: republish, following the loop in `docs/deck/README.md`.
+comfortable. Left open: `arc.md` still says where the method goes "and how it's worded are still
+open"; both are now settled by this rewrite, so update it once the wording stops moving.
 
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-11-12 the published copy and `docs/deck/project/` matched exactly.
+On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `5b5b690`
+(checked by sha256, all 22 files).
 
 | # | item | recorded at | state | next move |
 |---|---|---|---|---|
