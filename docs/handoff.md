@@ -27,6 +27,21 @@ may move or merge.
 **Cover rewrite: done, published 2026-12-10.** The decisions and the facts behind each clause are
 in `arc.md`, "The cover rewrite".
 
+**Facts pass: done 2026-12-10, all 21 slides.** Every checkable number was traced to the raw
+exports in `experiment_results/` and `CORPUS_MANIFEST.md`, not to memory — run 8/11 ipTM, pLDDT,
+epitope and liability counts; the finding slide's four ipTM buckets; the 4 complex / 6 pairing /
+4 single-chain split (reconciles to 14 candidates, 26 chains); the five ESM2 values; the corpus
+table and both failure rows. All exact. Two things a cloud session can't verify, neither a prose
+problem: the live test counts (*stack* 236, *witness* 230, *snapshot* 158→236 — need a `pytest`
+run on a Docker machine) and the ESM2 property-name→experimentId mapping (the export carries no
+names, which is that slide's point).
+
+**Prose pass: current activity.** Order: slide 2 forward, styling last. Slide 2 (*no-api*) is being
+workshopped — nothing applied. Candidate tweaks: (a) reorder the body so the UI-only/no-API setup
+precedes the no-storage consequence, with "I knew I couldn't discover a drug in 30 days" moved to
+the end as the button; (b) drop "completely" from "completely untenable"; (c) "needs to make their
+own database" → "has to build". All owner's call.
+
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
 On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `ed49f81`
