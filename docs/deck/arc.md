@@ -31,18 +31,45 @@ helping.
   not for cutting them.
 - **For the secondary audience, the AI split is part of the story.** Right now it appears once, on
   the cover ("How the work split"). Whether it needs to appear again is not decided.
+  Reworded by the owner 2026-12-09: he designed the experiments; Claude explained the terminology
+  and the Postgres concepts as the database was built. The earlier line naming the pieces he wrote
+  by hand (the `CASE`, the CSV score parsing) was dropped in the rewrite, his call.
 
 **Thesis plus method, with the method named up front (2026-11-14).** The deck has a second
 thread, *measure, don't assert* (slides 8, 14, 16, 17, 20 and *close*'s point 03). It gets
 introduced early, as the deck's "how", so later slides pay off a promise instead of arriving cold.
-Where it goes and how it's worded are still open. The cover's "How the work split" paragraph is the
-natural home, and it would serve the secondary audience too: building with AI is only impressive
-if the verification shows. The thesis stays the headline.
+It lives in the cover's "How the work split" paragraph (settled 2026-12-09), which serves the
+secondary audience too: building with AI is only impressive if the verification shows. The wording
+names the method by instance rather than by slogan: "That complexity appeared when I widened a demo
+page from three candidates to nine, a supposedly mechanical change, and it reshaped the schema."
+"Supposedly mechanical" carries it: the finding came from looking, not from expecting a problem.
+The thesis stays the headline. See "The cover rewrite" below for the facts behind each clause.
 
 **Teaser, not a cold open (option C, 2026-11-14).** The deck keeps its order, with the turn at
 slide 8. The cover paragraph now plants the surprise in plain English, with no jargon, so slide 8
 pays off a promise. The same rewrite settles row 4: the paragraph now names the flexibility as well
 as what it costs. Rollback point: `622cbab`, the commit before the change.
+
+**The cover rewrite (2026-12-09, published 2026-12-10).** Both paragraphs were reworked together.
+Drafts A/B/C for the "how" sentence (recorded in `21f2d9c`'s handoff) were dropped for the owner's
+own rewrite, then checked against git. Each clause is there for a reason; keep them on a re-edit:
+
+- **"higher than one gripping the cancer target"**, not "above every antibody gripping": compares
+  an antibody with an antibody, and is true of the three heavy–light pairs against every complex.
+- **"and the column can't tell them apart"** sets up "that distinction" in the next sentence.
+- **"Serving that distinction through an API means looking beyond this one column"** is a second
+  teaser, for slide 10: chain composition, from a sibling table, is what looks beyond the column.
+  "through an API", not "external API": next to slide 2, "external" reads as Bio Discovery's API.
+- **"from three candidates to nine"**: the *demo page* had three, not the design. Migration 003
+  (`candidate_chains`, 07-13) predates the page (07-17). Nine is the candidates with structures on
+  disk, not all fourteen.
+- **"and it reshaped the schema"**: true by the commit dates. The finding is 07-31; the `iptm`
+  rename and the `CASE` the same day, migration 005 and the corpus-seeded catalog on 08-01.
+- **"as much a learning experience as a functional design" stays, deliberately.** The handoff had
+  flagged it as reading like coursework; the owner kept it. Do not "fix" it again.
+
+The fit was solved by width, not by cutting: both paragraphs went from 1300px to 1400px (778px of
+824, rendered in Archivo). Rollback point: `21f2d9c`.
 
 ## Open, owner to answer
 
@@ -63,12 +90,15 @@ Nothing open right now.
   which points at "the slide before this one".
 - ***close* does not answer the cover.** Its three points are about method. A direct answer would
   call back to the inverted sort: the catalog is what makes ranking by ipTM honest.
+  (2026-12-10: the cover now introduces the method, and point 03, keeping findings where someone
+  can check them, belongs to that thread. That is a link, not yet an answer: the thesis half is
+  still unanswered.)
 
 ## Beat sheet, as it stands
 
 | # | slide | what it does in the story now |
 |---|---|---|
-| 1 | cover | states the thesis |
+| 1 | cover | states the thesis; plants the inverted sort and the slide-10 answer; names the method |
 | 2 | no-api | the constraint; plants the *flexibility* half |
 | 3–4 | terms, models | reference, both labelled skippable |
 | 5–6 | corpus, anatomy | inventory: what came out |
