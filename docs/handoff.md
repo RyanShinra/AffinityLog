@@ -49,9 +49,10 @@ The title pass itself is done (commit `57a8487`). It turned up these follow-ups,
   It is the catalog `display_name` for `boltz2.protein_iptm` on a complex (`seed/catalog.json:122`),
   so the API serves it, and *query* (13) shows it because that is the real output. It is also in
   `README.md`, migration 005's docstring, `docs/scoreentry-plan.md` and six test files. *corpus*
-  (5) says "0.09 of binding confidence" in its own words. That is the same overclaim slide 7 just
-  dropped, and now slide 7 says "placement" while 13 says "binding". Renaming it is a catalog data
-  change: a decision for the owner, not a deck edit. The seeder is idempotent, but check whether it
+  (5) now says ipTM instead (`9414538`), so 13 is the one slide left saying "binding", while 7 says
+  "placement". A candidate name: "Antibody–target placement confidence", with no "HER2", because on
+  a three-chain fold ipTM is averaged over the heavy–light interface too. Renaming it is a catalog
+  data change: a decision for the owner, not a deck edit. The seeder is idempotent, but check whether it
   updates `display_name` on an existing row or only inserts.
 - **"The meaningless ones score highest" is half true: it is three, not five** (checked against
   the exports 2026-11-14). Sorted by `boltz2.protein_iptm`: the three H/L pairs (0.948–0.962) rank
