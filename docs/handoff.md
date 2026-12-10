@@ -24,22 +24,8 @@ are decided. Decided: thesis plus method, with the method named up front, and a 
 rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
 may move or merge.
 
-**Done, pending a cold read: the cover rewrite is published.** Both cover paragraphs were
-reworked together on 2026-12-09 and republished 2026-12-10 (version `1796917323-0971`). The drafts A/B/C
-were dropped in favor of the owner's own rewrite, then fact-checked against git:
-- The schema predates the three-candidate demo page (migration 003 on 07-13, the page on 07-17), so
-  "designed from three candidates" was wrong; the page was widened to the nine with structures, not
-  all fourteen candidates. The finding (07-31) then reshaped the schema: 004, 005, catalog seeding.
-- "external API" was dropped: next to slide 2 it reads as Bio Discovery's API. The demo page reads
-  the view directly (`app/routers/demo.py:108`); GraphQL is a sibling, not its feed.
-- The method now lives in the "How the work split" block, as "a supposedly mechanical change".
-**Fit: resolved by width, not by cutting (2026-12-10).** The rewrite measured 866px against 824.
-Both paragraphs were set at `width:1300px` inside the 1728px content box; widening them to 1400px
-takes a line off each, and the cover now measures 778px, 46px spare (rendered in Archivo). The
-trade is line length: the 34px paragraph now runs about 90 characters a line, the upper end of
-comfortable. Left open: `arc.md` still says where the method goes "and how it's worded are still
-open"; both are now settled by this rewrite, so update it once the wording stops moving.
-
+**Cover rewrite: done, published 2026-12-10.** The decisions and the facts behind each clause are
+in `arc.md`, "The cover rewrite".
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
