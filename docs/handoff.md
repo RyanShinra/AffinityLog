@@ -29,7 +29,7 @@ in `arc.md`, "The cover rewrite".
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `5b5b690`
+On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `ed49f81`
 (checked by sha256, all 22 files).
 
 | # | item | recorded at | state | next move |
