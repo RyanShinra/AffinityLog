@@ -42,6 +42,8 @@ precedes the no-storage consequence, with "I knew I couldn't discover a drug in 
 the end as the button; (b) drop "completely" from "completely untenable"; (c) "needs to make their
 own database" → "has to build". All owner's call.
 
+Slide 3 (*terms*) wording agreed 2026-12-11 and applied in the repo (four edits: chains "mean" not "measure" and "prediction" not "simulation"; HER2's dangling "which"; "one tool" not "one model"; humanization). **Not yet republished.** Slide 4's reworded cards are live; whether the bio-research warning cleared there is unconfirmed (owner was away from the screen).
+
 **Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
