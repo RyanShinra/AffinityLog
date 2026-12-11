@@ -42,9 +42,11 @@ precedes the no-storage consequence, with "I knew I couldn't discover a drug in 
 the end as the button; (b) drop "completely" from "completely untenable"; (c) "needs to make their
 own database" → "has to build". All owner's call.
 
+**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
+
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `a34064a`
+On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `edf9aa7`
 (checked by sha256, all 22 files).
 
 | # | item | recorded at | state | next move |
