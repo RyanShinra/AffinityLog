@@ -1,0 +1,112 @@
+# Handoff — where the work is, and what is next
+
+**A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-10**.
+
+## How to keep this file honest
+
+- **Update it at the end of every session**, in the same commit as the last change, or in its own
+  commit if the session made no change.
+- **Finished items get deleted, not ticked.** `git log` records what got done. A done list here would
+  be one more copy that goes stale.
+- **Decisions move to where they belong.** Once something is decided, record it in its home doc (the
+  deck's go in `docs/deck/README.md`) and shrink the item here to a pointer, or delete it.
+  This file carries state and next actions. It is not where the reasoning lives.
+- **If this file and a home doc disagree, the home doc wins**, the same rule as README vs history.
+- Each item says **where it is recorded**, **what is blocking it**, and **who moves next**.
+
+---
+
+## Now: the deck's editorial pass
+
+**Gate: the arc review comes first** (`docs/deck/arc.md`). The audience and the read-alone format
+are decided. Decided: thesis plus method, with the method named up front, and a teaser on the cover
+rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
+may move or merge.
+
+**Cover rewrite: done, published 2026-12-10.** The decisions and the facts behind each clause are
+in `arc.md`, "The cover rewrite".
+
+**Facts pass: done 2026-12-10, all 21 slides.** Every checkable number was traced to the raw
+exports in `experiment_results/` and `CORPUS_MANIFEST.md`, not to memory — run 8/11 ipTM, pLDDT,
+epitope and liability counts; the finding slide's four ipTM buckets; the 4 complex / 6 pairing /
+4 single-chain split (reconciles to 14 candidates, 26 chains); the five ESM2 values; the corpus
+table and both failure rows. All exact. Two things a cloud session can't verify, neither a prose
+problem: the live test counts (*stack* 236, *witness* 230, *snapshot* 158→236 — need a `pytest`
+run on a Docker machine) and the ESM2 property-name→experimentId mapping (the export carries no
+names, which is that slide's point).
+
+**Prose pass: current activity.** Order: slide 2 forward, styling last. Slide 2 (*no-api*) is being
+workshopped — nothing applied. Candidate tweaks: (a) reorder the body so the UI-only/no-API setup
+precedes the no-storage consequence, with "I knew I couldn't discover a drug in 30 days" moved to
+the end as the button; (b) drop "completely" from "completely untenable"; (c) "needs to make their
+own database" → "has to build". All owner's call.
+
+Slide 3 (*terms*) wording agreed 2026-12-11 and published 2026-12-12 (four edits: chains "mean" not "measure" and "prediction" not "simulation"; HER2's dangling "which"; "one tool" not "one model"; humanization). Slide 4's reworded cards are live too. Whether the bio-research warning has cleared is unconfirmed: the owner will recheck both slides and report the exact text if it persists.
+
+**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
+
+Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
+Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
+On 2026-12-10 the published copy and `docs/deck/project/` matched exactly, at `a4d422b`
+(checked by sha256, all 22 files).
+
+| # | item | recorded at | state | next move |
+|---|---|---|---|---|
+| 3 | Conclusion slide (*close*) title | deck README, thesis item: "the complexity was worth it", wording open | Draft: **"The complexity paid for itself"**. Catch: none of the slide's three points says *why*, so the body may need a fourth point, or point 02 reworded, to back up the title. | Owner picks wording |
+| 5 | Vocabulary gap on 16, 17, 18 | deck README, "The vocabulary gap on 16, 17 and 18" | Not started. *checks* needs body work; "stage four" (17) and "invariant" (18) come up with no introduction. Titles for all three are held until the bodies are fixed. | Discuss before drafting |
+| 6 | Every slide ends on a caveat | deck README, "Every content slide ends on a qualifying sentence" | Not started. A structural fix, not a word swap; the same habit as "do not lead with the limit". | Discuss before drafting |
+| 7 | Boltz-2 reruns | `docs/boltz2-rerun-plan.md` | Not started. **Needs the PC's GPU.** Its result could replace the headline 0.09 on *corpus* and *humanization*, so do it before the deck is called finished. | Owner, on the PC |
+
+### Raised during the title pass, not yet decided
+
+The title pass itself is done (commit `57a8487`). It turned up these follow-ups, still open:
+
+- **Twelve or sixteen?** The 2026-11-12 to-do said "the twelve titles"; the deck README marks sixteen
+  as agreed, and all sixteen were applied. If four were meant to wait, they need reverting.
+- **"HER2 binding confidence" is the product's own wording, not just the deck's** (found 2026-11-14).
+  It is the catalog `display_name` for `boltz2.protein_iptm` on a complex (`seed/catalog.json:122`),
+  so the API serves it, and *query* (13) showed it as real output until the deck moved ahead. It is also in
+  `README.md`, migration 005's docstring, `docs/scoreentry-plan.md` and six test files.
+  **Decided 2026-12-10: rename all three to share "placement confidence"**: "HER2–antibody",
+  "Heavy–light arm" and "No-interface" placement confidence. The deck already shows them, with a
+  footnote saying the catalog lags (`docs/deck/README.md`, "Slide 13 shows display names ahead of the
+  code"). Still to do, in code: `seed/catalog.json`, the tests asserting the old names (Claude's),
+  then regenerate slide 13 and drop its footnote. The seeder is idempotent, but check whether it
+  updates `display_name` on an existing row or only inserts.
+- **"The meaningless ones score highest" is half true: it is three, not five** (checked against
+  the exports 2026-11-14). Sorted by `boltz2.protein_iptm`: the three H/L pairs (0.948–0.962) rank
+  above both H/L/T complexes (0.793, 0.702) and both H/T (0.402, 0.196), but the two lone H chains
+  are 0.000 and rank *last*. **The deck is fixed:** slide 8's footer, which said five, was cut to its
+  color legend (`bb0bf13`). Still carrying the loose claim: `CLAUDE.md`,
+  `app/catalog/interface_kind.py:11`, `app/routers/demo.py:47`, `tests/test_metric_lookup.py:112`
+  and `docs/schema-stress-log.md:388` ("every target-less fold"). Owner's call. The precise claim to
+  use instead: a heavy–light pairing score outranks every antibody–target complex.
+- **Slide 20, *open*: "Every number here is predicted"** nearly repeats the heading of its own fourth
+  card ("Everything here is predicted"), the same knock-on *stack* had. It also names a four-card
+  slide after one card, and it opens on a limit. Either the card or the title has to change.
+
+---
+
+## Elsewhere: open threads, by pointer
+
+Not active right now. Listed so a cold session knows they exist. Each home doc has the detail.
+
+| thread | home | state |
+|---|---|---|
+| Request isolation (READ COMMITTED vs REPEATABLE READ) | GitHub issue #17; `docs/scoreentry-plan.md` | Open question |
+| Get catalog identity fields into an object at the SQL boundary | `docs/bundle-at-the-boundary.md` | Agreed, not done |
+| Test-review pass | `docs/test-review-plan.md` | Collecting items |
+| Ingest published external antibody data | `docs/published-data-goal.md` | Stretch goal, not started |
+| Load the ESM2 pair (runs 9, 10) | `experiment_results/load_experiment_results.py` docstring; *predicted-property* slide | Deliberately "not yet" |
+| Rebuild tombstoned files | `CLAUDE.md`, "Tombstoned" | Not started |
+| Make every loader idempotent: re-running converges, never duplicates or skips | This row; slide 2 (*no-api*) states it as a goal | Not started. Seeders converge already. `experiment_results/load_experiment_results.py` *skips* any file whose basename is loaded, so a corrected re-export is never imported. `scripts/load_experiment.py` and `load_csv` have no guard, and `experiments` has no unique key, so a second run duplicates. Design first, owner's call |
+
+---
+
+## Machine notes
+
+- **Cloud sessions** can do all of the deck work. There is no Docker there, so no tests against
+  Postgres.
+- **PC** is the only machine for item 7 (GPU).
+- Never start or stop Docker on the owner's behalf (see `CLAUDE.md`).
