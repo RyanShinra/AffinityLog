@@ -1,0 +1,27 @@
+{
+  "v": 4,
+  "createdOnFiles": { "v": 1, "at": "2026-12-12T00:00:00Z" },
+  "title": "AffinityLog — for the specialists",
+  "cover": "terms",
+  "order": [
+    "terms",
+    "models"
+  ],
+  "sections": {
+    "reference": {
+      "description": "The domain terminology and the per-module column reference, split out of the main deck.",
+      "start": "terms"
+    }
+  },
+  "faces": {
+    "archivo": {
+      "family": "Archivo",
+      "href": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

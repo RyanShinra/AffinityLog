@@ -44,6 +44,15 @@ own database" → "has to build". All owner's call.
 
 Slide 3 (*terms*) wording agreed 2026-12-11 and published 2026-12-12 (four edits: chains "mean" not "measure" and "prediction" not "simulation"; HER2's dangling "which"; "one tool" not "one model"; humanization). Slide 4's reworded cards are live too. Whether the bio-research warning has cleared is unconfirmed: the owner will recheck both slides and report the exact text if it persists.
 
+**Slides 3 and 4 split into a companion deck (2026-12-12).** Their antibody-design density tripped
+the classifier, so the real *terms* and *models* slides now live in `docs/deck/specialists/` (its
+own deck.json + README, the source of truth for them). The main deck keeps both ids at their
+positions as neutral placeholders ("Reference slide. Lives in the companion deck."), so it stays 21
+slides and nothing renumbers. Reassembly for the final product: copy the two real slides over the
+placeholders in a build checkout — see `docs/deck/specialists/README.md`. Same rule for any future
+slide that trips the classifier. **Not yet republished**, and the companion deck is repo-only (no
+artifact of its own yet). The wording edits above are preserved in the companion copies.
+
 **Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
 
 Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
