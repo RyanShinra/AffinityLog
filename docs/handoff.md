@@ -87,8 +87,9 @@ The title pass itself is done (commit `57a8487`). It turned up these follow-ups,
   the exports 2026-11-14). Sorted by `boltz2.protein_iptm`: the three H/L pairs (0.948–0.962) rank
   above both H/L/T complexes (0.793, 0.702) and both H/T (0.402, 0.196), but the two lone H chains
   are 0.000 and rank *last*. **The deck is fixed:** slide 8's footer, which said five, was cut to its
-  color legend (`bb0bf13`). Still carrying the loose claim: `CLAUDE.md`,
-  `app/catalog/interface_kind.py:11`, `app/routers/demo.py:47`, `tests/test_metric_lookup.py:112`
+  color legend (`bb0bf13`), and `CLAUDE.md`'s finding paragraph was corrected during its thinning
+  (2026-12-12): it no longer says the meaningless values score highest. Still carrying the loose
+  claim: `app/catalog/interface_kind.py:11`, `app/routers/demo.py:47`, `tests/test_metric_lookup.py:112`
   and `docs/schema-stress-log.md:388` ("every target-less fold"). Owner's call. The precise claim to
   use instead: a heavy–light pairing score outranks every antibody–target complex.
 - **Slide 20, *open*: "Every number here is predicted"** nearly repeats the heading of its own fourth
