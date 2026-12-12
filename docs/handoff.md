@@ -110,3 +110,7 @@ Not active right now. Listed so a cold session knows they exist. Each home doc h
   Postgres.
 - **PC** is the only machine for item 7 (GPU).
 - Never start or stop Docker on the owner's behalf (see `CLAUDE.md`).
+- **Model (2026-12-12):** running on Opus 4.8; attempts to set Opus 5.5 keep falling back to 4.8.
+  Not a blocker — the project was started around Opus 4.3. Noted because the bio-research safety
+  warning on slides 3/4 (*terms*, *models*) showed up under 5.5; the rewordings stand regardless,
+  and the plan is to cordon those two slides into their own presentation (see the "Now" section).
