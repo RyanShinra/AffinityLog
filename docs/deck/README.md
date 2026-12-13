@@ -109,6 +109,11 @@ deck.
 - **Reassembly** (real slides back over the placeholders for the final deliverable) is documented
   in `docs/deck/specialists/README.md`.
 
+**Slide 5 (*corpus*) is a partial split (2026-12-13).** Only its run table tripped the classifier, so
+only the table moved; the eyebrow, title and 0.09 callout stay in the main deck and are edited there.
+The companion holds a full copy of the slide, but its table is the only part that is the source of
+truth. Reassemble by copying the table back, not the file (see the companion README).
+
 Same rule for any future slide that trips the classifier: real content to the companion, placeholder
 left behind in the main deck.
 

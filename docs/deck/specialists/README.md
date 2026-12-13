@@ -8,6 +8,10 @@ them thins that density in the main deck; the content itself is unchanged.
 
 - `slides/terms.html` — the "Key terminology" glossary (main deck slide 3's real content).
 - `slides/models.html` — the per-module column reference (main deck slide 4's real content).
+- `slides/corpus.html` — main deck slide 5 *whole*, run table included (2026-12-13). Only the table
+  moved: the main deck's *corpus* keeps its eyebrow, title and 0.09 callout, and edits to those happen
+  there. Reassembly here differs from 3/4: copy just the `<table>` back over the placeholder
+  paragraph, not the whole file, or the main deck's later prose edits are lost.
 
 These are the **source of truth** for those two slides. Edit them here, not in the main deck.
 

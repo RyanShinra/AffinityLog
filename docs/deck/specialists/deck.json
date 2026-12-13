@@ -1,15 +1,19 @@
 {
   "v": 4,
-  "createdOnFiles": { "v": 1, "at": "2026-12-12T00:00:00Z" },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
   "title": "AffinityLog — for the specialists",
   "cover": "terms",
   "order": [
     "terms",
-    "models"
+    "models",
+    "corpus"
   ],
   "sections": {
     "reference": {
-      "description": "The domain terminology and the per-module column reference, split out of the main deck.",
+      "description": "The domain terminology, the per-module column reference and the run-by-run table, split out of the main deck.",
       "start": "terms"
     }
   },
