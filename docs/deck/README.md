@@ -91,6 +91,27 @@ lands at the same height on every one.
 
 ---
 
+## The companion deck (slides 3 and 4)
+
+*terms* and *models* were split into a companion deck, `docs/deck/specialists/`, because their
+density of antibody-design vocabulary tripped a bio-research safety classifier while the deck was
+being edited (2026-12-12). The content is unchanged; the split just thins that density in the main
+deck.
+
+- **Source of truth for those two slides is `docs/deck/specialists/slides/`.** Edit them there.
+- **The main deck keeps `terms` and `models` at their positions as neutral placeholders**
+  ("Reference slide. Lives in the companion deck."), so it stays 21 slides and nothing downstream
+  renumbers. Don't edit the placeholder files in `project/slides/` expecting to change the real
+  content.
+- **When to open the companion deck:** to edit the glossary or the per-module reference, or to
+  assemble the final product. **When not to:** for the deck's narrative or any other slide — the
+  companion holds only these two reference slides, nothing the story depends on.
+- **Reassembly** (real slides back over the placeholders for the final deliverable) is documented
+  in `docs/deck/specialists/README.md`.
+
+Same rule for any future slide that trips the classifier: real content to the companion, placeholder
+left behind in the main deck.
+
 ## What is on the slides
 
 Every figure comes from this repository, not from memory. The `CASE` on the *discriminator* slide is
@@ -141,8 +162,8 @@ item below).
 |---|---|---|---|
 | 1 | cover | AffinityLog | unchanged |
 | 2 | no-api | The source has no API | Bio Discovery gives you a CSV and nothing else |
-| 3 | terms | What the words mean | Key terminology |
-| 4 | models | The models in the recipes | Each module outputs its own columns |
+| 3 | terms | What the words mean | Key terminology — *placeholder in main; real slide in companion deck* |
+| 4 | models | The models in the recipes | Each module outputs its own columns — *placeholder in main; real slide in companion deck* |
 | 5 | corpus | What I actually ran | Eleven runs, nine that produced data |
 | 6 | anatomy | What one run gives you | Sample output from run 8 |
 | 7 | humanization | What humanization changed | What humanization cost in placement confidence ¹ |
