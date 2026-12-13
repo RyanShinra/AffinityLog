@@ -67,6 +67,21 @@ On 2026-12-12 the published copy and `docs/deck/project/` matched exactly, at `b
 | 6 | Every slide ends on a caveat | deck README, "Every content slide ends on a qualifying sentence" | Not started. A structural fix, not a word swap; the same habit as "do not lead with the limit". | Discuss before drafting |
 | 7 | Boltz-2 reruns | `docs/boltz2-rerun-plan.md` | Not started. **Needs the PC's GPU.** Its result could replace the headline 0.09 on *corpus* and *humanization*, so do it before the deck is called finished. | Owner, on the PC |
 
+### Raised during the slide 2 prose pass (2026-12-13)
+
+- **Card 3's numbers are an estimate, marked `[TBD: recount]` on the slide.** "2 of 144" was the
+  count of `provenance = AWS_CONFIRMED` rows in `seed/catalog.json`, set in July before the Module
+  Evaluation scrape (`bio-discovery-scrape-handoff.md`, ~2026-07-03) and never revisited. The
+  scrape's `seed/raw/module_evaluation_catalog.json` has 33 AWS module outputs; matched by column
+  name against the 7 loaded CSVs they cover 20 keys, about 12 metrics. 144 is catalog rows; distinct
+  metrics are 138. To do: recount against the catalog (AWS-benchmarked, README-explained, name only),
+  then drop the TBD.
+- **`provenance` is stale product data.** Only 2 rows are `AWS_CONFIRMED`, though ~12 metrics have an
+  AWS benchmark page. Whether a benchmark page counts as confirmation is a catalog decision. Related:
+  the `benchmark_*` tables (migration 003) exist and nothing loads `seed/raw/` into them. Owner's call.
+- **Slide 2, first sentence:** "data storage for previous results" overclaims a little (Bio Discovery
+  keeps recipes and agent context). Owner's candidate: "previous outputs". Parked.
+
 ### Raised during the title pass, not yet decided
 
 The title pass itself is done (commit `57a8487`). It turned up these follow-ups, still open:
