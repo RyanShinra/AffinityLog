@@ -10,11 +10,11 @@
       <p style="font-size:26px; line-height:1.45; color:#4e5b66">So importing the same file twice by mistake should be harmless. The catalog scripts already work that way; the CSV importers are next.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; padding:36px; background:#fdfcf9; border:1px solid #dfddd6; border-radius:14px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212e">The columns aren't knowable in advance</h3>
-      <p style="font-size:26px; line-height:1.45; color:#4e5b66">Each pipeline emits its own. Seven CSV files gave me 200 distinct keys, so a fixed schema is untenable.</p>
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212e">Every recipe brings its own columns</h3>
+      <p style="font-size:26px; line-height:1.45; color:#4e5b66">Seven CSV files gave me 200 distinct keys, so a fixed schema is untenable.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; padding:36px; background:#fdfcf9; border:1px solid #dfddd6; border-radius:14px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212e">Almost nothing upstream explains a column</h3>
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212e">The column name is often the only documentation</h3>
       <p style="font-size:26px; line-height:1.45; color:#4e5b66">AWS's documentation confirms what 2 of my 144 cataloged metrics mean. For the rest I inferred the meaning and stored it next to the data myself.</p>
     </div>
   </div>
