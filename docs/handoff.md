@@ -50,7 +50,8 @@ own deck.json + README, the source of truth for them). The main deck keeps both 
 positions as neutral placeholders ("Reference slide. Lives in the companion deck."), so it stays 21
 slides and nothing renumbers. Reassembly for the final product: copy the two real slides over the
 placeholders in a build checkout — see `docs/deck/specialists/README.md`. Same rule for any future
-slide that trips the classifier. **Not yet republished**, and the companion deck is repo-only (no
+slide that trips the classifier. **Slide 5's run table followed on 2026-12-13** (table only; the
+rest of *corpus* stays in the main deck). **Not yet republished**, and the companion deck is repo-only (no
 artifact of its own yet). The wording edits above are preserved in the companion copies.
 
 **Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
