@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-10**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-13**.
 
 ## How to keep this file honest
 
@@ -36,11 +36,29 @@ problem: the live test counts (*stack* 236, *witness* 230, *snapshot* 158→236 
 run on a Docker machine) and the ESM2 property-name→experimentId mapping (the export carries no
 names, which is that slide's point).
 
-**Prose pass: current activity.** Order: slide 2 forward, styling last. Slide 2 (*no-api*) is being
-workshopped — nothing applied. Candidate tweaks: (a) reorder the body so the UI-only/no-API setup
-precedes the no-storage consequence, with "I knew I couldn't discover a drug in 30 days" moved to
-the end as the button; (b) drop "completely" from "completely untenable"; (c) "needs to make their
-own database" → "has to build". All owner's call.
+**Prose pass: current activity.** Order: slide 2 forward, styling last. **Done 2026-12-13: slides 2,
+5 and 6** (3 and 4 were done earlier). Open on those, all for a fresh morning:
+
+- **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
+  confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
+  "previous outputs"). Both in "Raised during the slide 2 prose pass" below.
+- **Slide 6 (*anatomy*):** the header "Anatomy of one candidate" is not sitting right with the owner:
+  what is the anatomical thing here? Revisit. Body and header were otherwise agreed.
+- **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
+  the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
+
+**Next: slide 7 (*humanization*). Do not open it in chat cold.** Its subject is the kind of dense
+antibody-design content that tripped the safety classifier on 3, 4 and (on 2026-12-13, while reading
+5's run table next to `experiment_results/CORPUS_MANIFEST.md`) 5. The method that worked on 5 and 6:
+print the slide's tag skeleton with text elided, then print only the prose elements (header, title,
+body, footer), never the tables or the manifest. Check there that 7 now introduces 0.793 → 0.702 on
+its own, since 5 no longer sets it up.
+
+**Final assembly will be a mechanical merge into one deck.** It must be a script, not `cp`: *terms*
+and *models* moved whole, but *corpus* moved only its `<table>`, so a whole-file copy would restore
+5's old title and callout. Keep the whole/partial list in one place (the companion `deck.json`), fail
+loudly when a placeholder is not found exactly once, and write to a build folder, never over the
+placeholders on the working branch. Not written yet; needed only once the prose is final.
 
 Slide 3 (*terms*) wording agreed 2026-12-11 and published 2026-12-12 (four edits: chains "mean" not "measure" and "prediction" not "simulation"; HER2's dangling "which"; "one tool" not "one model"; humanization). Slide 4's reworded cards are live too. Whether the bio-research warning has cleared is unconfirmed: the owner will recheck both slides and report the exact text if it persists.
 
@@ -56,10 +74,12 @@ artifact of its own yet). The wording edits above are preserved in the companion
 
 **Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
 
-Branch `portfolio-deck`. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
+Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
+`portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-12 the published copy and `docs/deck/project/` matched exactly, at `bb09727` (slides 3/4 are placeholders; real content in `docs/deck/specialists/`)
-(checked by sha256, all 22 files).
+On 2026-12-13 the published copy (version `1797129986-9268`) and `docs/deck/project/` matched
+exactly at `78995f9` (checked by sha256, all 22 files). Slides 3/4 are placeholders and 5's table is
+a placeholder line; the real content is in `docs/deck/specialists/`.
 
 | # | item | recorded at | state | next move |
 |---|---|---|---|---|
