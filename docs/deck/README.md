@@ -171,7 +171,7 @@ item below).
 | 4 | models | The models in the recipes | Each module outputs its own columns — *placeholder in main; real slide in companion deck* |
 | 5 | corpus | What I actually ran | Eleven runs, nine that produced data |
 | 6 | anatomy | What one run gives you | Sample output from run 8 |
-| 7 | humanization | What humanization changed | What humanization cost in placement confidence ¹ |
+| 7 | humanization | What humanization changed | Increase in humanization reduces placement confidence ¹ |
 | 8 | finding | One column, multiple meanings | ipTM means three different things |
 | 9 | layers | Three layers | Three layers to pin down one meaning |
 | 10 | discriminator | Telling the three apart | Chain composition decides the meaning |
@@ -190,6 +190,10 @@ item below).
 ¹ Revised 2026-11-14 from the agreed "Humanization traded binding for safety", which claimed two
 things the slide denies: neither run scores humanness, so "safety" is not shown, and an antibody
 has no binding number, so "binding" was standing in for ipTM.
+Revised again 2026-12-14, during slide 7's prose pass: "What humanization cost in placement
+confidence" named a cost without saying which direction it went, and read as a riddle the body had
+to answer. The owner's wording won. "An increase in ..." was his first phrasing; the article wraps
+the heading to a second line at 64px, so it is dropped, and the tense is present.
 
 Knock-on edit, applied with the titles: *stack*'s closing paragraph opened "Two heads on one app, on
 purpose", which would have restated its own new title six inches below itself. It now starts at
@@ -243,6 +247,15 @@ the snapshot is regenerated deliberately when the contract changes, and CI fails
   now. "Anatomy" was the specialist trap from `CLAUDE.md`: beside a folded molecule it reads as
   structural anatomy, while the table dissects a CSV row. "The export" was rejected because the
   definite article implies one canonical export, when this is one row of run 8's.
+- **Closed 2026-12-14:** slide 7's prose pass. Its eyebrow was "The science result", the only one
+  that labelled the slide's importance rather than its content; it is "The Trade-off" now. The run
+  numbers moved into the comparison columns, because nothing in the main deck says which column is
+  which run — the only place the numbers appear is the companion deck's run table, which a main-deck
+  reader may never see. The first table header says "predicted twice" rather than "folded twice",
+  the `CLAUDE.md` domain-word trap again. The developability sentence credited "the manifest" for
+  numbers that come from the exports, so it now cites neither. And the first paragraph's humanness
+  caveat moved to the middle so the paragraph ends on the finding — a one-slide instance of the
+  closing-caveat item above, not a fix for it.
 - **Resolved by the table above:** *measured* ("Measured against the corpus") read as a
   continuation of the slide before it. The agreed replacement makes it a claim of its own.
 - **Closed 2026-11-06:** the fourth card on *stack* was labelled "Gates" beside API, Data and Tests

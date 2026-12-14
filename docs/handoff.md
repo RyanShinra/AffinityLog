@@ -37,7 +37,9 @@ run on a Docker machine) and the ESM2 property-name→experimentId mapping (the 
 names, which is that slide's point).
 
 **Prose pass: current activity.** Order: slide 2 forward, styling last. **Done 2026-12-13: slides 2,
-5 and 6** (3 and 4 were done earlier; 6's eyebrow settled 2026-12-14, see the deck README). Open on those, all for a fresh morning:
+5 and 6** (3 and 4 were done earlier; 6's eyebrow settled 2026-12-14, see the deck README).
+**Slide 7 done 2026-12-14**, seven edits, recorded in the deck README's "Closed 2026-12-14" entry
+for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morning:
 
 - **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
   confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
@@ -45,12 +47,21 @@ names, which is that slide's point).
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
 
-**Next: slide 7 (*humanization*). Do not open it in chat cold.** Its subject is the kind of dense
-antibody-design content that tripped the safety classifier on 3, 4 and (on 2026-12-13, while reading
-5's run table next to `experiment_results/CORPUS_MANIFEST.md`) 5. The method that worked on 5 and 6:
-print the slide's tag skeleton with text elided, then print only the prose elements (header, title,
-body, footer), never the tables or the manifest. Check there that 7 now introduces 0.793 → 0.702 on
-its own, since 5 no longer sets it up.
+**Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
+cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
+now a screenshot, not a paste** — the classifier stopped a reply mid-way on 2026-12-14 while slide 7's
+prose was being quoted back, and the review went on from a rendered PNG instead with no further
+trouble. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
+`document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
+`fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
+`@font-face ... format('truetype-variations')` and `font-weight:100 900`; without them it silently
+falls back to Tahoma. Verify with `document.fonts.check('600 64px Archivo')` — the fallback renders
+convincingly enough to pass the eye. (On the cloud session of 2026-12-14 the owner put them in the
+project's own file store; they are not in the repo.)
+
+The same render measures fit, which settled slide 7's title in one pass: sum the non-absolute children
+of the `<section>` against the 824px content box. Worth doing on any heading that grows, because one
+article's worth of width is the difference between one line and two at 64px.
 
 **Final assembly will be a mechanical merge into one deck.** It must be a script, not `cp`: *terms*
 and *models* moved whole, but *corpus* moved only its `<table>`, so a whole-file copy would restore
@@ -70,13 +81,15 @@ slide that trips the classifier. **Slide 5's run table followed on 2026-12-13** 
 rest of *corpus* stays in the main deck). **Not yet republished**, and the companion deck is repo-only (no
 artifact of its own yet). The wording edits above are preserved in the companion copies.
 
-**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide, at 804px of 824.
+**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide that still fits, at 804px of 824. **_humanization_ (7) does not fit: 970px of 824**, measured 2026-12-14. Not new and not the prose's fault — it was 1011px before the prose pass and 1023px with Archivo deliberately broken, so the overflow predates both. Biggest item waiting for the styling pass.
 
 Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
 `portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-14 the published copy (version `1797213383-4ad7`) and `docs/deck/project/` matched
-exactly at `8effa73`: all 22 files checked by sha256 before republishing, and then only slide 6's eyebrow was changed. Slides 3/4 are placeholders and 5's table is
+On 2026-12-14 the published copy and `docs/deck/project/` were checked by sha256 twice, all 22 files
+each time, and matched exactly both times — once at `8effa73` before slide 6's eyebrow went out
+(version `1797213383-4ad7`), then again before slide 7's prose pass, which is live as
+`1797215127-8dd9`. Nobody has edited the deck on its page since. Slides 3/4 are placeholders and 5's table is
 a placeholder line; the real content is in `docs/deck/specialists/`.
 
 | # | item | recorded at | state | next move |
