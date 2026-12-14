@@ -75,8 +75,8 @@ artifact of its own yet). The wording edits above are preserved in the companion
 Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
 `portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-13 the published copy (version `1797129986-9268`) and `docs/deck/project/` matched
-exactly at `78995f9` (checked by sha256, all 22 files). Slides 3/4 are placeholders and 5's table is
+On 2026-12-14 the published copy (version `1797213383-4ad7`) and `docs/deck/project/` matched
+exactly at `8effa73`: all 22 files checked by sha256 before republishing, and then only slide 6's eyebrow was changed. Slides 3/4 are placeholders and 5's table is
 a placeholder line; the real content is in `docs/deck/specialists/`.
 
 | # | item | recorded at | state | next move |
