@@ -239,6 +239,10 @@ the snapshot is regenerated deliberately when the contract changes, and CI fails
   ending on a "so therefore" conclusion, a cousin of the same shape) that reads as generated.
   Hardest of these to fix, because the fix is structural rather than lexical. Related to the
   "do not lead with the limit" note above: both are the same habit in different places.
+- **Closed 2026-12-14:** slide 6's eyebrow was "Anatomy of one candidate". It is "An export row"
+  now. "Anatomy" was the specialist trap from `CLAUDE.md`: beside a folded molecule it reads as
+  structural anatomy, while the table dissects a CSV row. "The export" was rejected because the
+  definite article implies one canonical export, when this is one row of run 8's.
 - **Resolved by the table above:** *measured* ("Measured against the corpus") read as a
   continuation of the slide before it. The agreed replacement makes it a claim of its own.
 - **Closed 2026-11-06:** the fourth card on *stack* was labelled "Gates" beside API, Data and Tests

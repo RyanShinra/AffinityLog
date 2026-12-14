@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-13**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-14**.
 
 ## How to keep this file honest
 
@@ -37,13 +37,11 @@ run on a Docker machine) and the ESM2 property-name→experimentId mapping (the 
 names, which is that slide's point).
 
 **Prose pass: current activity.** Order: slide 2 forward, styling last. **Done 2026-12-13: slides 2,
-5 and 6** (3 and 4 were done earlier). Open on those, all for a fresh morning:
+5 and 6** (3 and 4 were done earlier; 6's eyebrow settled 2026-12-14, see the deck README). Open on those, all for a fresh morning:
 
 - **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
   confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
   "previous outputs"). Both in "Raised during the slide 2 prose pass" below.
-- **Slide 6 (*anatomy*):** the header "Anatomy of one candidate" is not sitting right with the owner:
-  what is the anatomical thing here? Revisit. Body and header were otherwise agreed.
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
 
