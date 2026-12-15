@@ -41,9 +41,8 @@ names, which is that slide's point).
 **Slide 7 done 2026-12-14**, seven edits, recorded in the deck README's "Closed 2026-12-14" entry
 for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morning:
 
-- **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
-  confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
-  "previous outputs"). Both in "Raised during the slide 2 prose pass" below.
+- **Slide 2:** the first sentence's "data storage for previous results" (owner's candidate:
+  "previous outputs"), in "Raised during the slide 2 prose pass" below. Card 3's recount is done.
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
 
@@ -101,7 +100,13 @@ a placeholder line; the real content is in `docs/deck/specialists/`.
 
 ### Raised during the slide 2 prose pass (2026-12-13)
 
-- **Card 3's numbers are an estimate, marked `[TBD: recount]` on the slide.** "2 of 144" was the
+- **Card 3 recounted (2026-12-15), TBD dropped.** Rebuilt from the 7 loaded CSVs with the repo's own
+  `build_scores` + `decompose` (200 keys -> 138 metrics, matching). Buckets, disjoint: **12** have an
+  AWS benchmark (column-name match against the scrape: 5 FastDPE, 4 TemStaPro `t*_raw`, 2 nanobody
+  FACS, ESM2 `pseudo_perplexity`; 20 keys); **19** more are curated in `seed/catalog.json` (22 curated,
+  3 overlap the 12); **107** are name only, registered by the skeleton seeder with a value type and
+  nothing else. "README-explained" here means "curated"; `MODULE_OUTPUTS.md` is Mac-local, so a README
+  may cover a few of the 107 unrecorded. Wording is the owner's. History of the estimate: "2 of 144" was the
   count of `provenance = AWS_CONFIRMED` rows in `seed/catalog.json`, set in July before the Module
   Evaluation scrape (`bio-discovery-scrape-handoff.md`, ~2026-07-03) and never revisited. The
   scrape's `seed/raw/module_evaluation_catalog.json` has 33 AWS module outputs; matched by column
