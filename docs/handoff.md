@@ -45,6 +45,8 @@ for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morni
   "previous outputs"), in "Raised during the slide 2 prose pass" below. Card 3's recount is done.
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
+  2026-12-15: the callout now walks the counts, 11 run → 9 exported (runs 4 and 7 failed) → 7
+  loaded (the ESM2 pair, 9 and 10, held back: no structures). Draft wording; the owner may revise.
 
 **Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
 cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
