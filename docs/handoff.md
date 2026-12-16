@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-13**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-16**.
 
 ## How to keep this file honest
 
@@ -39,11 +39,16 @@ names, which is that slide's point).
 **Prose pass: current activity.** Order: slide 2 forward, styling last. **Done 2026-12-13: slides 2,
 5 and 6** (3 and 4 were done earlier). Open on those, all for a fresh morning:
 
-- **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
-  confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
-  "previous outputs"). Both in "Raised during the slide 2 prose pass" below.
+- **Slide 2:** card 3's recount was made on the page (by 2026-12-16): "Of the 138 metrics", 12 / 19 /
+  107. Open: the corpus has **144** cataloged metrics, so the six-metric gap needs explaining before
+  the TBD item below is deleted. The first sentence's "data storage for previous results" (owner's
+  candidate: "previous outputs") is still open.
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
+- **Slide 7 (*humanization*):** edited on the page before its turn in the pass (2026-12-16 pull).
+  New title "Increase in humanization reduces placement confidence" states a general cause from one
+  pair of runs; the README footnote records the previous retitle was to stop overclaiming. Raise it
+  when 7 comes up.
 
 **Next: slide 7 (*humanization*). Do not open it in chat cold.** Its subject is the kind of dense
 antibody-design content that tripped the safety classifier on 3, 4 and (on 2026-12-13, while reading
@@ -75,8 +80,10 @@ artifact of its own yet). The wording edits above are preserved in the companion
 Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
 `portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
 Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-13 the published copy (version `1797129986-9268`) and `docs/deck/project/` matched
-exactly at `78995f9` (checked by sha256, all 22 files). Slides 3/4 are placeholders and 5's table is
+On 2026-12-16 the published copy (version `1797351203-2f37`) and `docs/deck/project/` matched
+exactly (checked by sha256, all 22 files), after page edits to slides 2, 5, 6 and 7 were copied
+back into git. **Check list_files hashes against git before every republish**: those edits sat on
+the page unrecorded for three days. Slides 3/4 are placeholders and 5's table is
 a placeholder line; the real content is in `docs/deck/specialists/`.
 
 | # | item | recorded at | state | next move |
