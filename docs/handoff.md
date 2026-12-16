@@ -42,8 +42,6 @@ names, which is that slide's point).
 - **Slide 2:** card 3's `[TBD: recount]` (row vs metric; does an AWS benchmark page count as
   confirmation) and the first sentence's "data storage for previous results" (owner's candidate:
   "previous outputs"). Both in "Raised during the slide 2 prose pass" below.
-- **Slide 6 (*anatomy*):** the header "Anatomy of one candidate" is not sitting right with the owner:
-  what is the anatomical thing here? Revisit. Body and header were otherwise agreed.
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
 
