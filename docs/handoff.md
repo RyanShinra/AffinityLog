@@ -46,7 +46,8 @@ for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morni
 - **Slide 5 (*corpus*):** title is now the owner's "Nine out of eleven runs with meaningful data";
   the callout became an inventory line, so **the 0.09 now lives only on slide 7**.
   2026-12-15: the callout now walks the counts, 11 run → 9 exported (runs 4 and 7 failed) → 7
-  loaded (the ESM2 pair, 9 and 10, held back: no structures). Draft wording; the owner may revise.
+  loaded (the ESM2 pair, 9 and 10, held back: no structures). 2026-12-17: owner's wording, plus each failure's reason
+  (from `experiment_results/INPUT_PARAMETERS.md`; run 7's cause was never confirmed) and why 7 CSVs make 9 rows.
 
 **Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
 cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
