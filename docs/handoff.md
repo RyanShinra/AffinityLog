@@ -49,6 +49,8 @@ for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morni
   loaded (the ESM2 pair, 9 and 10, held back: no structures). 2026-12-17: owner's wording, plus each failure's reason
   (from `experiment_results/INPUT_PARAMETERS.md`; run 7's cause was never confirmed) and why 7 CSVs make 9 rows.
 
+**2026-12-17:** slides 5 and 6 got the owner's quick fixes (5: the 11 → 9 → 7 math with failure reasons; 6: body sentence), and slide 2 now defines keys as "column names (keys)". Slide 7 onward is the next pass.
+
 **Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
 cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
 now a screenshot, not a paste** — the classifier stopped a reply mid-way on 2026-12-14 while slide 7's
