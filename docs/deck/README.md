@@ -1,6 +1,6 @@
 # The project overview deck
 
-Twenty-one slides explaining AffinityLog end to end: what it ingests, the finding that drove the
+Twenty-two slides explaining AffinityLog end to end: what it ingests, the finding that drove the
 schema, and how the API came to serve it. Built 2026-09-20, after the ScoreEntry chapter merged.
 
 The deck is published as a private Artifact:
@@ -46,7 +46,7 @@ is the one thing the shared layout exists to prevent.
 Slide order, which `deck.json` also states:
 
 ```
-cover  no-api  terms  corpus  anatomy  humanization  finding  layers
+cover  no-api  molecule  terms  corpus  anatomy  humanization  finding  layers
 discriminator  lookup  query  measured  stack  checks  witness  locks
 snapshot  open  close
 ```
@@ -100,7 +100,7 @@ deck.
 
 - **Source of truth for those two slides is `docs/deck/specialists/slides/`.** Edit them there.
 - **The main deck keeps `terms` and `models` at their positions as neutral placeholders**
-  ("Reference slide. Lives in the companion deck."), so it stays 21 slides and nothing downstream
+  ("Reference slide. Lives in the companion deck."), so it stays 22 slides (21 until *molecule* was added as slide 3 on 2026-12-19) and nothing downstream
   renumbers. Don't edit the placeholder files in `project/slides/` expecting to change the real
   content.
 - **When to open the companion deck:** to edit the glossary or the per-module reference, or to

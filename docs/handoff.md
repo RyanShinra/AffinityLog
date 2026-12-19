@@ -49,6 +49,16 @@ for slide 7 and its footnote ¹; **reworked again 2026-12-19, see below**. Open 
   loaded (the ESM2 pair, 9 and 10, held back: no structures). 2026-12-17: owner's wording, plus each failure's reason
   (from `experiment_results/INPUT_PARAMETERS.md`; run 7's cause was never confirmed) and why 7 CSVs make 9 rows.
 
+**2026-12-19: new slide 3, *molecule* ("One antibody, one target").** A schematic of an antibody
+with one arm's tip touching HER2, added at the owner's request so slide 7 (now 8) and the glossary have
+something to orient around. **Every slide from *terms* on shifts by one: *humanization* is now 8 and
+*finding* is 9.** The image is `docs/deck/renders/antibody-her2.png`, drawn by `antibody-her2.py`
+(SVG with Archivo baked in, rendered at 2x); chain colours match the 3D renders. Darker = included in the
+prediction (variable domains only: H 120, L 106 residues, plus a 158-residue piece of HER2, measured from
+run 8's PDB); lighter = left out. Label wording is the owner's (2026-12-19), except "prediction" for
+"simulation", per the slide 3 terms decision of 2026-12-11. The slide's eyebrow and title are drafts.
+Fits at 768px of 888.
+
 **2026-12-19: slide 7 (*humanization*) prose done**, with the owner, one paragraph at a time, and
 republished. Paragraph 1 now names which run did what ("Runs 8 and 11 use only Boltz-2 ... Humanization
 is evaluated in run 6 with BioPhi and Humatch"); run 6 is where BioPhi and Humatch ran on the seeds both

@@ -6,6 +6,7 @@
   "order": [
     "cover",
     "no-api",
+    "molecule",
     "terms",
     "models",
     "corpus",

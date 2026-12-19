@@ -6,7 +6,7 @@ them thins that density in the main deck; the content itself is unchanged.
 
 ## What's here
 
-- `slides/terms.html` — the "Key terminology" glossary (main deck slide 3's real content).
+- `slides/terms.html` — the "Key terminology" glossary (main deck slide 4's real content; slide 3 until *molecule* was added before it on 2026-12-19).
 - `slides/models.html` — the per-module column reference (main deck slide 4's real content).
 - `slides/corpus.html` — main deck slide 5 *whole*, run table included (2026-12-13). Only the table
   moved: the main deck's *corpus* keeps its eyebrow, title and 0.09 callout, and edits to those happen
@@ -23,7 +23,7 @@ These are the **source of truth** for those two slides. Edit them here, not in t
 ## The placeholders in the main deck
 
 `../project/slides/terms.html` and `../project/slides/models.html` are now neutral placeholder
-stubs that keep the same slide ids and positions, so the main deck stays 21 slides and nothing
+stubs that keep the same slide ids and positions, so the main deck stays 22 slides and nothing
 downstream renumbers. Each reads "Reference slide. Lives in the companion deck."
 
 ## Reassembling the final product
