@@ -57,17 +57,18 @@ schema. The controlled vocabularies live in `app/catalog/` rather than beside th
    (`boltz2.protein_iptm`), values stored as **text, uncoerced**. 200 distinct keys in the corpus;
    a new recipe needs no migration.
 2. **`candidate_chains`** — 0..N chains per candidate (HEAVY/LIGHT/TARGET) with sequences. Not a
-   nicety: chain composition is what disambiguates the bag (below), and hashing heavy+light gives an
-   antibody fingerprint that tracks one molecule across experiments.
+   nicety: chain composition is what disambiguates the bag (below), and hashing the chain sequences gives a
+   fingerprint that tracks one molecule across experiments.
 3. **The catalog** (`modules` → `metrics` → `concepts`) — what a score MEANS. Metric identity is
    `(module, column_key, variant_kind, variant)`, because column names collide.
 
-**The finding that drove the design (2026-07-31):** `boltz2.protein_iptm` measures three different
-physical quantities depending on which chains were folded — real HER2 binding (0.196–0.793), the
-antibody's own heavy–light pairing (~0.95), or nothing at all (0.000 for a lone chain). The
-meaningless values score HIGHEST, so a naive sort inverts the ranking. The discriminator is not in
-the key or the value; it is derived from `candidate_chains` by a CASE in the `candidate_summary`
-view, and stored in the catalog as `VariantKind.INTERFACE`. Full write-up in
+**The finding that drove the design (2026-07-31):** `boltz2.protein_iptm` is one quantity, but its
+meaning changes with chain composition — it is aggregated over whatever interfaces a prediction
+contained, so the same column can carry three different meanings. A chain paired only with itself
+scores high and outranks a genuine multi-chain complex, so a naive sort surfaces that self-pairing
+above the real interface; a lone chain with no interface reads 0.000 and sorts to the bottom. The
+discriminator is not in the key or the value; it is derived from `candidate_chains` by a CASE in the
+`candidate_summary` view, and stored as `VariantKind.INTERFACE`. The numbers and the biology are in
 `docs/schema-stress-log.md`.
 
 **Do not reintroduce** `binding_affinity_kd` / `humanness_score` / `aggregation_propensity` /
@@ -77,7 +78,7 @@ view, and stored in the catalog as `VariantKind.INTERFACE`. Full write-up in
 
 ## Current data status
 
-**REAL DATA.** 11 Bio Discovery experiments were run against HER2 during the free trial
+**REAL DATA.** 11 Bio Discovery experiments were run during the free trial
 (2026-06 to 2026-07) and 9 exported successfully, but **7 CSVs are what load** — they produce
 9 experiment rows, because `load_csv` creates one Experiment per distinct `experimentId` and
 experiments 1 and 5 each span two sub-experiments. The loaded corpus is 9 experiments,
@@ -303,6 +304,16 @@ ships. These were learned the hard way; they are not preferences to optimize awa
   typechecks while `m.column_key = "literal"` does not. Also note that **converting a string to an
   enum is never a local change**: every `sorted`, f-string and dict key downstream is a site the
   type checker will not flag.
+- **A domain word that also has an everyday meaning misleads the SPECIALISTS worst.** Twice on the
+  deck, both caught by the owner reading it cold. In antibody work a *variant* is a mutated
+  sequence — which is exactly what EvoProtGrad produces three slides earlier — so `variant_kind`
+  and `variant` read to anyone in the field as a sequence variant rather than an axis of metric
+  identity. A *fold* is the 3D shape a chain adopts, so "2 folds" on a slide counting Boltz2 runs
+  read as a property of the molecule. Both times the wrong reading was perfectly coherent, which is
+  the danger: a reader who has never met a word asks what it means, while a reader who already owns
+  a different definition for it never notices they have mis-parsed. The schema keeps these names;
+  the prose says "the three kinds of fold" and "candidates" instead. The tell is a word the audience
+  already has a definition for, where ours differs — harder to spot than jargon, and worse.
 - asyncpg quirks that cost time: array params need a real Python list (not `'{A,B}'`), and one named
   parameter cannot be reused across an INSERT target column and a comparison.
 - **Tests provision their own Postgres via testcontainers** — `postgres:16-alpine`, the same image
