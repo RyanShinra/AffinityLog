@@ -7,17 +7,17 @@
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported value</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidates.scores</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Every column of the export, keyed by its verbatim header and stored as uncoerced text in one JSONB column. A recipe with new columns needs no migration.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Each export column, keyed by its header exactly as written and stored as uncoerced text in one JSONB value per candidate. The seven loaded exports put 200 distinct keys there.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The fold context</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidate_chains</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per chain that went into the structure prediction, with its role (heavy, light or target) and its sequence. A view derives the kind of fold from these rows.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per chain in the structure prediction, with its role (heavy, light or target) and its sequence. The corpus has 26 chains across 14 candidates, and a view reads them to classify the kind of fold.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The definition</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">modules / metrics / concepts</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Curated rather than exported: display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per metric, with its display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number. The catalog holds 144.</p>
     </div>
   </div>
   <p style="width:1560px; font-size:30px; line-height:1.5; color:#4E5B66">The catalog seeder loads modules, metrics and concepts from a hand-curated file, and the CSV loader writes each run's scores and chains whenever an export arrives. For 197 of the 200 keys, the column header is the only facet the resolver needs to find a score's meaning, analogous to reading a spreadsheet's headers. Some of those 197 may not be this simple: I didn't examine all of them. Running a key's model alongside other models, or in a different configuration, could overload its meaning.</p>

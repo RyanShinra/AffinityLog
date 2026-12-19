@@ -89,6 +89,14 @@ that number can go elsewhere; "blended" stays, because the three-chain score is 
 `<img>` blobs in order for `renders/final_single.png`, `final_pair.png`, `final_complex.png`.
 Next: *layers*, its own thread.
 
+**2026-12-19: slide 10 (*layers*) reframed as facets, WIP.** "Layer" implied a stack; the three tables
+are peers, loaded separately (owner). Title is the owner's "A score's full meaning has up to three facets";
+the body paragraph was reworked with him sentence by sentence and is agreed. Cards are rewritten
+("exported value", "fold context", "definition", each ending on a corpus count) and are **close but
+still WIP**: the owner is chewing on them. Footnote drops GIN. Currently 838px of 824, left for the
+styling pass. Not republished yet. Careful on load order: the CSV loader runs before the seeders, and
+`seed_metric_skeleton.py` reads the loaded scores, so don't write that the catalog loads "first".
+
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
