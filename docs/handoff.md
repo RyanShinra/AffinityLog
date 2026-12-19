@@ -80,18 +80,14 @@ not a quote of the slide: explaining in prose how the score aggregates over chai
 it. So answer that kind of question from a rendered slide or a file reference, and keep the
 explanation in the repo. The owner knows and is content to work this way.
 
-What slide 8 starts with (checked 2026-12-19): it fits, **779px of 824** with margins zeroed, so
-there is ~45px of room and no more. Its three `<img>` tags point at page blobs; to render it outside
-the page, swap them in order for `renders/final_single.png`, `final_pair.png`, `final_complex.png`.
-Open questions to raise with the owner, none decided:
-
-- **The hook is gone from the slide.** `arc.md`'s first-read note calls the inverted ranking "a
-  footer" on slide 8, but that footer was cut to a colour legend in `bb0bf13` (it overclaimed "five").
-  So the deck's most striking fact is now stated nowhere on its own slide. The precise version to use
-  if it returns is in "Raised during the title pass" below: a heavy–light pairing score outranks every
-  antibody–target complex.
-- **"blended"** on the third card's three-chain line is undefined on the slide. Slide 7's paragraph 2
-  now explains what the three-chain score pools, so 8 can point back, reword, or drop the word.
+**2026-12-19: the *finding* slide is done** (now slide 9, since the *molecule* diagram went in as
+slide 3). Owner's calls: the inverted ranking is back as a body line under the cards ("Holding your
+own hand scores higher than holding the basketball, so sorting by ipTM puts the wrong candidates on
+top"); the heavy + target row is cut, because the third panel's picture is the three-chain fold and
+that number can go elsewhere; "blended" stays, because the three-chain score is one pooled score
+(see slide 7's paragraph 2). Fits at 723px of 824. To render it outside the page, swap its three
+`<img>` blobs in order for `renders/final_single.png`, `final_pair.png`, `final_complex.png`.
+Next: *layers*, its own thread.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
