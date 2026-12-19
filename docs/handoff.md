@@ -56,7 +56,7 @@ something to orient around. **Every slide from *terms* on shifts by one: *humani
 (SVG with Archivo baked in, rendered at 2x); chain colours match the 3D renders. Darker = included in the
 prediction (variable domains only: H 120, L 106 residues, plus a 158-residue piece of HER2, measured from
 run 8's PDB); lighter = left out. Label wording is the owner's (2026-12-19), except "prediction" for
-"simulation", per the slide 3 terms decision of 2026-12-11. Title is the owner's ("Simplified antibody and antigen diagram"); the eyebrow is still a draft.
+"simulation", per the slide 3 terms decision of 2026-12-11. Title is the owner's ("Simplified antibody and antigen diagram"); eyebrow "For orientation" (was "What's being designed", dropped as overselling).
 Fits at 768px of 888.
 
 **2026-12-19: slide 7 (*humanization*) prose done**, with the owner, one paragraph at a time, and
