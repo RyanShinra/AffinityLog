@@ -15,6 +15,11 @@ them thins that density in the main deck; the content itself is unchanged.
 
 These are the **source of truth** for those two slides. Edit them here, not in the main deck.
 
+### Update 2026-12-19
+- I (Ryan) changed the terminology slightly to sound more like me. I also updated the bumper sticker to 
+  say that we will explore the effect of humanization, rather than the number up front. The point of the
+  project is to store the experimental output, not the actual cost of humanization.
+
 ## The placeholders in the main deck
 
 `../project/slides/terms.html` and `../project/slides/models.html` are now neutral placeholder
