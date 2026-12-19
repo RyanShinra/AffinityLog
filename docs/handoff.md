@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-14**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-19**.
 
 ## How to keep this file honest
 
@@ -39,7 +39,7 @@ names, which is that slide's point).
 **Prose pass: current activity.** Order: slide 2 forward, styling last. **Done 2026-12-13: slides 2,
 5 and 6** (3 and 4 were done earlier; 6's eyebrow settled 2026-12-14, see the deck README).
 **Slide 7 done 2026-12-14**, seven edits, recorded in the deck README's "Closed 2026-12-14" entry
-for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morning:
+for slide 7 and its footnote ¹; **reworked again 2026-12-19, see below**. Open on the earlier ones:
 
 - **Slide 2:** the first sentence's "data storage for previous results" (owner's candidate:
   "previous outputs"), in "Raised during the slide 2 prose pass" below. Card 3's recount is done.
@@ -49,13 +49,27 @@ for slide 7 and its footnote ¹. Open on the earlier ones, all for a fresh morni
   loaded (the ESM2 pair, 9 and 10, held back: no structures). 2026-12-17: owner's wording, plus each failure's reason
   (from `experiment_results/INPUT_PARAMETERS.md`; run 7's cause was never confirmed) and why 7 CSVs make 9 rows.
 
+**2026-12-19: slide 7 (*humanization*) prose done**, with the owner, one paragraph at a time, and
+republished. Paragraph 1 now names which run did what ("Runs 8 and 11 use only Boltz-2 ... Humanization
+is evaluated in run 6 with BioPhi and Humatch"); run 6 is where BioPhi and Humatch ran on the seeds both
+runs came from (`CORPUS_MANIFEST.md`). Paragraph 2 **corrected a wrong claim**: ipTM is NOT "averaged
+across all three interfaces". Boltz-2 pools every cross-chain contact into one score
+(`confidence_utils.py:145-173`; the stress log calls it assembly-wide at `schema-stress-log.md:402`),
+which the owner's replacement sentence states as less confidence "within the antibody, as well as
+across the boundary to HER2". The ESM2 developability line was **deleted**: its numbers come from runs
+9 and 10, not the pair in the table, and slide 12 covers them. Next: slide 8 (*finding*), its own thread.
+
 **2026-12-17:** slides 5 and 6 got the owner's quick fixes (5: the 11 → 9 → 7 math with failure reasons; 6: body sentence), and slide 2 now defines keys as "column names (keys)". Slide 7 onward is the next pass.
 
 **Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
 cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
 now a screenshot, not a paste** — the classifier stopped a reply mid-way on 2026-12-14 while slide 7's
 prose was being quoted back, and the review went on from a rendered PNG instead with no further
-trouble. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
+trouble. **It stopped another one on 2026-12-19**, this time an answer *about* ipTM written in chat,
+not a quote of the slide: explaining in prose how the score aggregates over chains is enough to trip
+it. So answer that kind of question from a rendered slide or a file reference, and keep the
+explanation in the repo. The owner knows and is content to work this way.
+**One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
 `@font-face ... format('truetype-variations')` and `font-weight:100 900`; without them it silently
@@ -85,7 +99,14 @@ slide that trips the classifier. **Slide 5's run table followed on 2026-12-13** 
 rest of *corpus* stays in the main deck). **Not yet republished**, and the companion deck is repo-only (no
 artifact of its own yet). The wording edits above are preserved in the companion copies.
 
-**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide that still fits, at 804px of 824. **_humanization_ (7) does not fit: 970px of 824**, measured 2026-12-14. Not new and not the prose's fault — it was 1011px before the prose pass and 1023px with Archivo deliberately broken, so the overflow predates both. Biggest item waiting for the styling pass.
+**Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide that still fits, at 804px of 824.
+
+**The slide 7 overflow was a measuring error, not a slide problem (2026-12-19).** The "970px of 824"
+figure above came from a render that left the browser's default margins on `<h2>` and `<p>`. The deck
+format sets no default margins (`format.md`: "no default margins"), so every such measurement is
+inflated by about 28px per paragraph gap. Measured with `* { margin: 0 }`, slide 7 was 676px of 824
+before this session's prose pass and 644px after it. **Any render used to measure fit must zero the
+margins first**, or it will invent an overflow on every prose-heavy slide.
 
 Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
 `portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
