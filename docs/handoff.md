@@ -59,7 +59,7 @@ which the owner's replacement sentence states as less confidence "within the ant
 across the boundary to HER2". The ESM2 developability line was **deleted**: its numbers come from runs
 9 and 10, not the pair in the table, and slide 12 covers them. Next: slide 8 (*finding*), its own thread.
 
-**2026-12-17:** slides 5 and 6 got the owner's quick fixes (5: the 11 → 9 → 7 math with failure reasons; 6: body sentence), and slide 2 now defines keys as "column names (keys)". Slide 7 onward is the next pass.
+**2026-12-17:** slides 5 and 6 got the owner's quick fixes (5: the 11 → 9 → 7 math with failure reasons; 6: body sentence), and slide 2 now defines keys as "column names (keys)".
 
 **Next: slide 8 (*finding*).** Same precaution as 7: it is the ipTM slide, so do not open it in chat
 cold. The elide-the-text method still works for reading a slide, but **showing one to the owner is
@@ -69,6 +69,20 @@ trouble. **It stopped another one on 2026-12-19**, this time an answer *about* i
 not a quote of the slide: explaining in prose how the score aggregates over chains is enough to trip
 it. So answer that kind of question from a rendered slide or a file reference, and keep the
 explanation in the repo. The owner knows and is content to work this way.
+
+What slide 8 starts with (checked 2026-12-19): it fits, **779px of 824** with margins zeroed, so
+there is ~45px of room and no more. Its three `<img>` tags point at page blobs; to render it outside
+the page, swap them in order for `renders/final_single.png`, `final_pair.png`, `final_complex.png`.
+Open questions to raise with the owner, none decided:
+
+- **The hook is gone from the slide.** `arc.md`'s first-read note calls the inverted ranking "a
+  footer" on slide 8, but that footer was cut to a colour legend in `bb0bf13` (it overclaimed "five").
+  So the deck's most striking fact is now stated nowhere on its own slide. The precise version to use
+  if it returns is in "Raised during the title pass" below: a heavy–light pairing score outranks every
+  antibody–target complex.
+- **"blended"** on the third card's three-chain line is undefined on the slide. Slide 7's paragraph 2
+  now explains what the three-chain score pools, so 8 can point back, reword, or drop the word.
+
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
@@ -102,20 +116,20 @@ artifact of its own yet). The wording edits above are preserved in the companion
 **Spacing is relaxed until the wording is done** (owner, 2026-12-11). Don't trim words or resize to fix a fit while the prose is still moving; note any overflow and fix it in the styling pass, which comes last. *models* (4) is the tightest slide that still fits, at 804px of 824.
 
 **The slide 7 overflow was a measuring error, not a slide problem (2026-12-19).** The "970px of 824"
-figure above came from a render that left the browser's default margins on `<h2>` and `<p>`. The deck
+figure that earlier versions of this file gave came from a render that left the browser's default margins on `<h2>` and `<p>`. The deck
 format sets no default margins (`format.md`: "no default margins"), so every such measurement is
 inflated by about 28px per paragraph gap. Measured with `* { margin: 0 }`, slide 7 was 676px of 824
 before this session's prose pass and 644px after it. **Any render used to measure fit must zero the
 margins first**, or it will invent an overflow on every prose-heavy slide.
 
-Branch: **this session's work (2026-12-13) is on `claude/laughing-knuth-d0p8qw`**, branched from
-`portfolio-deck` at `101b3a4` and not merged back yet. Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>.
-Git is the source of record; see `docs/deck/README.md` for the page-edit → folder → republish loop.
-On 2026-12-14 the published copy and `docs/deck/project/` were checked by sha256 twice, all 22 files
-each time, and matched exactly both times — once at `8effa73` before slide 6's eyebrow went out
-(version `1797213383-4ad7`), then again before slide 7's prose pass, which is live as
-`1797215127-8dd9`. Nobody has edited the deck on its page since. Slides 3/4 are placeholders and 5's table is
-a placeholder line; the real content is in `docs/deck/specialists/`.
+Branch: **`portfolio-deck` is the deck branch** (PR #19 → main); commit there. `claude/laughing-knuth-d0p8qw`
+still exists on the remote but is superseded: its three unmerged commits (2026-12-16) are older
+wordings of slides 2, 5 and 6 that `portfolio-deck` has since replaced. Don't merge it.
+Deck: <https://claude.ai/artifact/71smZjwSgUvCMujvT6anDc>. Git is the source of record; see
+`docs/deck/README.md` for the page-edit → folder → republish loop. **Checked 2026-12-19** against live
+version `1797647984-f2f2`, by sha256: 21 of 22 files match `docs/deck/project/` exactly; `corpus.html`
+differs only in how the page re-serialised its inline styles (same text, same values). Slides 3/4 are
+placeholders and 5's table is a placeholder line; the real content is in `docs/deck/specialists/`.
 
 | # | item | recorded at | state | next move |
 |---|---|---|---|---|
@@ -198,7 +212,7 @@ Not active right now. Listed so a cold session knows they exist. Each home doc h
   Postgres.
 - **PC** is the only machine for item 7 (GPU).
 - Never start or stop Docker on the owner's behalf (see `CLAUDE.md`).
-- **Model (2026-12-12):** running on Opus 4.8; attempts to set Opus 5.5 keep falling back to 4.8.
-  Not a blocker — the project was started around Opus 4.3. Noted because the bio-research safety
+- **Model:** on 2026-12-12 sessions ran on Opus 4.8 because 5.5 kept falling back; by 2026-12-19
+  they run on Opus 5.5. Not a blocker either way. Noted because the bio-research safety
   warning on slides 3/4 (*terms*, *models*) showed up under 5.5; the rewordings stand regardless,
   and the plan is to cordon those two slides into their own presentation (see the "Now" section).
