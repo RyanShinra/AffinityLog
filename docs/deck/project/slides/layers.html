@@ -1,4 +1,4 @@
-<section id="layers" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px 96px 160px; display:flex; flex-direction:column; gap:48px; justify-content:space-between">
+<section id="layers" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:48px; justify-content:space-between">
   <div style="display:flex; flex-direction:column; gap:24px">
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">The schema</p>
     <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">A score's full meaning has up to three facets</h2>
@@ -7,7 +7,12 @@
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported value</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidates.scores</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Each export column, keyed by its header exactly as written and stored as uncoerced text in one JSONB value per candidate. The seven loaded exports put 200 distinct keys there.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One JSONB object per candidate. The CSV loader writes each non-empty score (value) under its header (key), as a string:</p>
+      <pre style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; line-height:1.5; color:#12212E; background:#F1EFE9; border-radius:8px; padding:14px 18px; margin:0">{
+  "boltz2.ptm": "0.7812202572822571",
+  "boltz2.structureFile": "pdb",
+  …
+}</pre>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The fold context</h3>
@@ -20,6 +25,5 @@
       <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per metric, with its display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number. The catalog holds 144.</p>
     </div>
   </div>
-  <p style="width:1560px; font-size:30px; line-height:1.5; color:#4E5B66">The catalog seeder loads modules, metrics and concepts from a hand-curated file, and the CSV loader writes each run's scores and chains whenever an export arrives. For 197 of the 200 keys, the column header is the only facet the resolver needs to find a score's meaning, analogous to reading a spreadsheet's headers. Some of those 197 may not be this simple: I didn't examine all of them. Running a key's model alongside other models, or in a different configuration, could overload its meaning.</p>
-  <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">JSONB is Postgres storing a whole JSON document in one column, parsed into a binary form rather than kept as text.</p>
+  <p style="width:1680px; font-size:30px; line-height:1.5; color:#4E5B66">The catalog seeder loads modules, metrics and concepts from a hand-curated file, and the CSV loader writes each run's scores and chains whenever an export arrives. For 197 of the 200 distinct keys, the column header is the only facet the resolver needs to find a score's meaning, analogous to reading a spreadsheet's headers. Some of those 197 may not be this simple: I didn't examine all of them. Running a key's model alongside other models, or in a different configuration, could overload its meaning.</p>
 </section>

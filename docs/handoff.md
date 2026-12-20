@@ -93,8 +93,10 @@ Next: *layers*, its own thread.
 are peers, loaded separately (owner). Title is the owner's "A score's full meaning has up to three facets";
 the body paragraph was reworked with him sentence by sentence and is agreed. Cards are rewritten
 ("exported value", "fold context", "definition", each ending on a corpus count) and are **close but
-still WIP**: the owner is chewing on them. Footnote drops GIN. Currently 838px of 824, left for the
-styling pass. Not republished yet. Careful on load order: the CSV loader runs before the seeders, and
+still WIP**: the owner is chewing on them. 2026-12-20: card 1 now shows a verbatim two-key JSON snippet
+from run 8 (value = score, key = header), the JSONB footnote is gone (the snippet does its job) and its
+reserved bottom padding with it (160 -> 96px); body widened 1560 -> 1680px to fit four lines. Fits at 888 of
+888. Not republished yet. Careful on load order: the CSV loader runs before the seeders, and
 `seed_metric_skeleton.py` reads the loaded scores, so don't write that the catalog loads "first".
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
