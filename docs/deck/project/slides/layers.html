@@ -17,7 +17,7 @@
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The fold context</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidate_chains</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per chain in the structure prediction, with its role (heavy, light or target) and its sequence. The corpus has 26 chains across 14 candidates, and a view reads them to classify the kind of fold.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Chains are stored as rows in their own table, with a foreign key back to the parent candidate. Each row holds the chain's sequence and role (heavy, light or target). The SQL view <span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:23px">candidate_summary</span> summarizes all of a candidate's chains as a single unit: antibody + target, heavy + light, or single chain.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
       <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The definition</h3>
