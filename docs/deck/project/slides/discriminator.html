@@ -13,6 +13,6 @@
     <p style="padding:0 0 0 40px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">ELSE 'single chain (no interface)'</p>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">END AS interface_kind</p>
   </div>
-  <p style="font-size:28px; line-height:1.45; color:#4E5B66">The checks run from top to bottom, and the first match wins. A candidate with no chains has nothing to classify. If it has a target chain, it's the complex. If there's no target but there is a light chain, it's the antibody by itself. Anything left is a single chain.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Every candidate I ran has a heavy chain, and may add a light chain, a target, or both. After ruling out candidates with no chains recorded, the CASE looks for the target first, because a complex can have a light chain too. With no target, a light chain means the antibody by itself, and anything left is a heavy chain alone.</p>
   <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">A view is a stored query, so the label always matches the chain rows. It reaches the API as Candidate.interfaceKind, on the query slide.</p>
 </section>
