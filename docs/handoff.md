@@ -100,10 +100,14 @@ three ideas (the value, the chains, the units and direction) to register within 
   worded with the owner. Two facts corrected 2026-12-22, wording not yet reviewed by him: 28 of the 144 metric
   rows are hand-curated, and `seed_metric_skeleton.py` registers the other 116 from the loaded scores. So the
   loader runs before that script; don't write that the catalog loads "first". Keep the chain labels unquoted
-  (slide 11's CASE emits different strings). 29px over (917 of 888), left for the styling pass.
+  (slide 11's CASE emits different strings). 25px over (913 of 888), left for the styling pass.
 - **Revisit *storage* card 2 once before publish** (owner): it doesn't say how the chains help resolve a score.
 
-Neither is republished yet. Next: *discriminator* (11), its own thread.
+Both are in the live deck as of 2026-12-22 (version `1797971908-35ef`). Slide 10 is "good enough for now"
+(owner) and points to the appendix. Card titles on *storage* follow his suggestion: "The exported score",
+"The chains involved", "The units and direction". The slide 10 table is flex rows, not a `<table>`, because the
+deck format drops a font or size set on part of a table cell, or on a phrase inside a line; it also has no
+`<pre>`, so the JSON snippet is a `<p>` with `<br>`. Next: *discriminator* (11), its own thread.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach

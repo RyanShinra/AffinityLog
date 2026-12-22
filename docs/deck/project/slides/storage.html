@@ -5,22 +5,18 @@
   </div>
   <div style="display:flex; gap:32px">
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported value</h3>
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported score</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidates.scores</p>
       <p style="font-size:26px; line-height:1.45; color:#4E5B66">One JSONB object per candidate. The CSV loader writes each non-empty score (value) under its header (key), as a string:</p>
-      <pre style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; line-height:1.5; color:#12212E; background:#F1EFE9; border-radius:8px; padding:14px 18px; margin:0">{
-  "boltz2.ptm": "0.7812202572822571",
-  "boltz2.structureFile": "pdb",
-  …
-}</pre>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.5; color:#12212E; background:#F1EFE9; border-radius:8px; padding:14px 8px">{<br>"liabilities.total_count": "8",<br>"boltz2.structureFile": "pdb",<br>… }</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The fold context</h3>
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The chains involved</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidate_chains</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Chains are stored as rows in their own table, with a foreign key back to the parent candidate. Each row holds the chain's sequence and role (heavy, light or target). The SQL view <span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:23px">candidate_summary</span> summarizes all of a candidate's chains as a single unit: antibody + target, heavy + light, or single chain.</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Chains are stored as rows in their own table, with a foreign key back to the parent candidate. Each row holds the chain's sequence and role (heavy, light or target). The SQL view <b>candidate_summary</b> summarizes all of a candidate's chains as a single unit: antibody + target, heavy + light, or single chain.</p>
     </div>
     <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The definition</h3>
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The units and direction</h3>
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">modules / metrics / concepts</p>
       <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per metric, with its display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number. Of the 144 rows, 28 are hand-curated. The rest have only a key and a value type.</p>
     </div>
