@@ -7,12 +7,24 @@
   <div style="display:flex; flex-direction:column; gap:0; background:#12212E; border-radius:14px; padding:36px 40px">
     <p style="padding:0 0 10px 0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#5E7A90">-- sql/candidate_summary.sql</p>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">CASE</p>
-    <p style="padding:0 0 0 40px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN count(cc.id) = 0 THEN 'no chains recorded'</p>
-    <p style="padding:0 0 0 40px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'TARGET') THEN 'antibody-target complex'</p>
-    <p style="padding:0 0 0 40px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'LIGHT') THEN 'antibody only (H/L pairing)'</p>
-    <p style="padding:0 0 0 40px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">ELSE 'single chain (no interface)'</p>
+    <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN count(cc.id) = 0 THEN 'no chains recorded'</p>
+      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">no chains</p>
+    </div>
+    <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'TARGET') THEN 'antibody-target complex'</p>
+      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy + target, with or without light</p>
+    </div>
+    <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'LIGHT') THEN 'antibody only (H/L pairing)'</p>
+      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy + light</p>
+    </div>
+    <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">ELSE 'single chain (no interface)'</p>
+      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy only (nanobody)</p>
+    </div>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">END AS interface_kind</p>
   </div>
-  <p style="font-size:28px; line-height:1.45; color:#4E5B66">In studies such as these, the minimum to fold is a single heavy chain; light chains and targets aren't folded without one. Adding a light chain makes it an antibody, and adding the target (HER2) makes it a complex. The CASE works back down from the target, because a complex can have a light chain too.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">In studies such as these, the minimum to fold is a single heavy chain; light chains and targets aren't folded without one. The first matching line wins, so the target is checked before the light chain. Any candidate with a target is a complex, whether or not it has a light chain.</p>
   <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">A view is a stored query, so the label always matches the chain rows. It reaches the API as Candidate.interfaceKind, on the query slide.</p>
 </section>
