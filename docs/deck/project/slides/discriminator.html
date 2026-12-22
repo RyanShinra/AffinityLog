@@ -3,7 +3,7 @@
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Computed at read time</p>
     <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Chain composition decides the meaning</h2>
   </div>
-  <p style="font-size:30px; line-height:1.5; color:#4E5B66">Nothing in a candidate's row says which of the three meanings its ipTM has. A view named <b>candidate_summary</b> works it out at read time, from that candidate's chain rows.</p>
+  <p style="font-size:30px; line-height:1.5; color:#4E5B66">A candidate's row doesn't say which of the three meanings its ipTM has. A view named <b>candidate_summary</b> works it out from that candidate's chain rows. Heavy + light + target means an antibody with its target, heavy + light is the antibody alone, and a single chain has no interface.</p>
   <div style="display:flex; flex-direction:column; gap:0; background:#12212E; border-radius:14px; padding:36px 40px">
     <p style="padding:0 0 10px 0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#5E7A90">-- sql/candidate_summary.sql</p>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">CASE</p>
@@ -14,5 +14,5 @@
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">END AS interface_kind</p>
   </div>
   <p style="font-size:28px; line-height:1.45; color:#4E5B66">I wrote this one by hand, and the leading <b>count()</b> branch is why. It's a LEFT JOIN, so a candidate with no chain rows still produces a group, and <b>bool_or</b> over zero rows returns NULL rather than false. NULL isn't true, so that row would fall through to the ELSE and get mislabeled silently.</p>
-  <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">A view is a stored query, so this is computed fresh on every read and can never drift from the chain rows it depends on. It reaches the API as Candidate.interfaceKind, two slides on.</p>
+  <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">A view is a stored query, so the label always matches the chain rows. It reaches the API as Candidate.interfaceKind, on the query slide.</p>
 </section>
