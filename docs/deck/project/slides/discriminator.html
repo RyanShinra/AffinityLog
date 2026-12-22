@@ -3,7 +3,7 @@
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Computed at read time</p>
     <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">The chains involved determine the meaning</h2>
   </div>
-  <p style="font-size:30px; line-height:1.5; color:#4E5B66">On the previous slide, one ipTM score came from folding heavy + light + target, and the other from heavy + light. A view named <b>candidate_summary</b> reads each candidate's chains and labels the first an antibody-target complex and the second antibody only.</p>
+  <p style="font-size:30px; line-height:1.5; color:#4E5B66">On the previous slide, one ipTM score came from folding heavy + light + target, and the other from heavy + light. A SQL view, <b>candidate_summary</b>, infers the kind of interface from the chains involved, whether that's the full complex, the antibody by itself, or just its heavy chain.</p>
   <div style="display:flex; flex-direction:column; gap:0; background:#12212E; border-radius:14px; padding:36px 40px">
     <p style="padding:0 0 10px 0; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#5E7A90">-- sql/candidate_summary.sql</p>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">CASE</p>
