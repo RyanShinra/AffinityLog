@@ -175,7 +175,7 @@ item below).
 | 7 | humanization | What humanization changed | Increase in humanization reduces placement confidence ¹ |
 | 8 | finding | One column, multiple meanings | ipTM means three different things |
 | 9 | layers | Three layers | Three layers to pin down one meaning |
-| 10 | discriminator | Telling the three apart | Chain composition decides the meaning |
+| 10 | discriminator | Telling the three apart | The chains involved determine the meaning |
 | 11 | lookup | When the header isn't enough | Resolving ambiguous header names |
 | 12 | predicted-property | The same disease, a different cure | One key, five properties, decoded elsewhere |
 | 13 | query | The query this was built for | One key, three display names |
