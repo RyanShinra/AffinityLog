@@ -107,7 +107,20 @@ Both are in the live deck as of 2026-12-22 (version `1797971908-35ef`). Slide 10
 (owner) and points to the appendix. Card titles on *storage* follow his suggestion: "The exported score",
 "The chains involved", "The units and direction". The slide 10 table is flex rows, not a `<table>`, because the
 deck format drops a font or size set on part of a table cell, or on a phrase inside a line; it also has no
-`<pre>`, so the JSON snippet is a `<p>` with `<br>`. Next: *discriminator* (11), its own thread.
+`<pre>`, so the JSON snippet is a `<p>` with `<br>`. Next: *discriminator* (11), done below.
+
+**2026-12-22: slide 11 (*discriminator*) done** and in the live deck (version `1797983519-13e9`), wording agreed
+with the owner. Title is his: "The chains involved determine the meaning". 779px of 824. Next: *lookup* (12), its own thread.
+
+- **The body picks up slide 10's two ipTM rows**, and the four orange labels beside the CASE give the chains that reach
+  each line. The labels are ours, in Archivo, not part of the SQL; the CASE itself is still verbatim.
+- **The paragraph under the code states the rule the fall-through depends on: if there are chains, one is heavy.**
+  True of all 14 loaded candidates (4 H, 6 H+L, 2 H+T, 2 H+L+T), and "studies such as these" scopes it. The CASE
+  doesn't enforce it: L alone, T alone or L+T would get a wrong label. A `WHEN NOT bool_or(... 'HEAVY')` branch
+  would catch all three; that is a migration and the owner's call, not started.
+- **The LEFT JOIN / NULL explanation is off the slide** (owner: secondary to explaining the order). It is still in the
+  comments of `sql/candidate_summary.sql`.
+- The footer refers to slide 14 by its title, not its id or number, because the audience never sees the id.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
