@@ -9,19 +9,19 @@
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">CASE</p>
     <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN count(cc.id) = 0 THEN 'no chains recorded'</p>
-      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">no chains</p>
+      <p style="width:460px; font-size:24px; line-height:1.625; color:#E8A27C">no chains</p>
     </div>
     <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'TARGET') THEN 'antibody-target complex'</p>
-      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy + target, with or without light</p>
+      <p style="width:460px; font-size:24px; line-height:1.625; color:#E8A27C">heavy + target, or heavy + light + target</p>
     </div>
     <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">WHEN bool_or(cc.role::text = 'LIGHT') THEN 'antibody only (H/L pairing)'</p>
-      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy + light</p>
+      <p style="width:460px; font-size:24px; line-height:1.625; color:#E8A27C">heavy + light</p>
     </div>
     <div style="display:flex; justify-content:space-between; padding:0 0 0 40px">
       <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#DDE6EA">ELSE 'single chain (no interface)'</p>
-      <p style="width:460px; font-size:26px; line-height:1.5; color:#E8A27C">heavy only (nanobody)</p>
+      <p style="width:460px; font-size:24px; line-height:1.625; color:#E8A27C">heavy only (nanobody)</p>
     </div>
     <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8FB6D6">END AS interface_kind</p>
   </div>
