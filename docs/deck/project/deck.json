@@ -25,7 +25,8 @@
     "locks",
     "snapshot",
     "open",
-    "close"
+    "close",
+    "storage"
   ],
   "sections": {
     "premise": {
@@ -43,6 +44,10 @@
     "close": {
       "description": "What is still open, and what the project set out to demonstrate.",
       "start": "open"
+    },
+    "appendix": {
+      "description": "How each facet of a score is stored and loaded.",
+      "start": "storage"
     }
   },
   "faces": {

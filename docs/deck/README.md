@@ -40,7 +40,7 @@ is the one thing the shared layout exists to prevent.
 
 | path | what |
 |---|---|
-| `project/deck.json` | the index: title, slide order, the four sections, and the two typefaces |
+| `project/deck.json` | the index: title, slide order, the five sections, and the two typefaces |
 | `project/slides/<id>.html` | one file per slide; the file name is the slide id |
 
 Slide order, which `deck.json` also states:
@@ -48,10 +48,11 @@ Slide order, which `deck.json` also states:
 ```
 cover  no-api  molecule  terms  corpus  anatomy  humanization  finding  layers
 discriminator  lookup  query  measured  stack  checks  witness  locks
-snapshot  open  close
+snapshot  open  close  storage
 ```
 
-Four sections: **premise** (cover), **finding** (finding), **engineering** (stack), **close** (open).
+Five sections: **premise** (cover), **finding** (finding), **engineering** (stack), **close** (open),
+**appendix** (storage).
 
 ---
 
@@ -100,7 +101,7 @@ deck.
 
 - **Source of truth for those two slides is `docs/deck/specialists/slides/`.** Edit them there.
 - **The main deck keeps `terms` and `models` at their positions as neutral placeholders**
-  ("Reference slide. Lives in the companion deck."), so it stays 22 slides (21 until *molecule* was added as slide 3 on 2026-12-19) and nothing downstream
+  ("Reference slide. Lives in the companion deck."), so it stays 23 slides (21 until *molecule* was added as slide 3 on 2026-12-19 and *storage* as an appendix on 2026-12-22) and nothing downstream
   renumbers. Don't edit the placeholder files in `project/slides/` expecting to change the real
   content.
 - **When to open the companion deck:** to edit the glossary or the per-module reference, or to

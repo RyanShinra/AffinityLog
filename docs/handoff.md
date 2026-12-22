@@ -89,20 +89,21 @@ that number can go elsewhere; "blended" stays, because the three-chain score is 
 `<img>` blobs in order for `renders/final_single.png`, `final_pair.png`, `final_complex.png`.
 Next: *layers*, its own thread.
 
-**2026-12-19: slide 10 (*layers*) reframed as facets, WIP.** "Layer" implied a stack; the three tables
-are peers, loaded separately (owner). Title is the owner's "A score's full meaning has up to three facets";
-the body paragraph was reworked with him sentence by sentence and is agreed. Cards are rewritten
-("exported value", "fold context", "definition", each ending on a corpus count) and are **close but
-still WIP**: the owner is chewing on them. 2026-12-20: card 1 now shows a verbatim two-key JSON snippet
-from run 8 (value = score, key = header), the JSONB footnote is gone (the snippet does its job) and its
-reserved bottom padding with it (160 -> 96px); body widened 1560 -> 1680px to fit four lines. Fits at 888 of
-888. Not republished yet.
-Card 2 rewritten from the owner's draft 2026-12-20 (own table + FK back to the candidate; the view
-`candidate_summary` sums a candidate's chains into one unit: antibody + target, heavy + light, or single
-chain). **Revisit card 2 once before publish** (owner): it says how chains are stored and what the view
-does, but not how that feeds into resolving a score's meaning. Keep the labels unquoted: slide 11's CASE
-emits different literal strings. Careful on load order: the CSV loader runs before the seeders, and
-`seed_metric_skeleton.py` reads the loaded scores, so don't write that the catalog loads "first".
+**2026-12-22: slide 10 (*layers*) split in two.** The card version was too dense: the owner wants the
+three ideas (the value, the chains, the units and direction) to register within 20 seconds.
+
+- **Slide 10 (*layers*)** is now a table: his three questions as columns, three real scores as rows (run 8's
+  0.702 and run 5's 0.962 share `boltz2.protein_iptm`; run 8's `min_interface_dist` is the ordinary key). He
+  likes it. A big-number card version was rejected as unsuitable for engineers. "Layer" is out because it
+  implies a stack; the title is his. The meanings match slide 14's revised display names. Fits at 888 of 888.
+- **Slide 23 (*storage*), new, in a new *appendix* section after *close*:** the former slide 10 cards and body,
+  worded with the owner. Two facts corrected 2026-12-22, wording not yet reviewed by him: 28 of the 144 metric
+  rows are hand-curated, and `seed_metric_skeleton.py` registers the other 116 from the loaded scores. So the
+  loader runs before that script; don't write that the catalog loads "first". Keep the chain labels unquoted
+  (slide 11's CASE emits different strings). 29px over (917 of 888), left for the styling pass.
+- **Revisit *storage* card 2 once before publish** (owner): it doesn't say how the chains help resolve a score.
+
+Neither is republished yet. Next: *discriminator* (11), its own thread.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach

@@ -3,27 +3,31 @@
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">The schema</p>
     <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">A score's full meaning has up to three facets</h2>
   </div>
-  <div style="display:flex; gap:32px">
-    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported value</h3>
-      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidates.scores</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One JSONB object per candidate. The CSV loader writes each non-empty score (value) under its header (key), as a string:</p>
-      <pre style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:20px; line-height:1.5; color:#12212E; background:#F1EFE9; border-radius:8px; padding:14px 18px; margin:0">{
-  "boltz2.ptm": "0.7812202572822571",
-  "boltz2.structureFile": "pdb",
-  …
-}</pre>
-    </div>
-    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The fold context</h3>
-      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidate_chains</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Chains are stored as rows in their own table, with a foreign key back to the parent candidate. Each row holds the chain's sequence and role (heavy, light or target). The SQL view <span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:23px">candidate_summary</span> summarizes all of a candidate's chains as a single unit: antibody + target, heavy + light, or single chain.</p>
-    </div>
-    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The definition</h3>
-      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">modules / metrics / concepts</p>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per metric, with its display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number. The catalog holds 144.</p>
-    </div>
-  </div>
-  <p style="width:1680px; font-size:30px; line-height:1.5; color:#4E5B66">The catalog seeder loads modules, metrics and concepts from a hand-curated file, and the CSV loader writes each run's scores and chains whenever an export arrives. For 197 of the 200 distinct keys, the column header is the only facet the resolver needs to find a score's meaning, analogous to reading a spreadsheet's headers. Some of those 197 may not be this simple: I didn't examine all of them. Running a key's model alongside other models, or in a different configuration, could overload its meaning.</p>
+  <table style="width:1728px; table-layout:fixed; border-collapse:collapse; font-family:Archivo, Tahoma, Arial, sans-serif; font-size:30px; line-height:1.45; color:#1B2A36; background:#FDFCF9; border:1px solid #DFDDD6">
+    <thead>
+      <tr>
+        <th style="width:36%; padding:20px 28px; text-align:left; vertical-align:top; font-size:30px; font-weight:600; color:#12212E">What is the value?<br><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:400; color:#B24A22">candidates.scores</span></th>
+        <th style="width:27%; padding:20px 28px; text-align:left; vertical-align:top; font-size:30px; font-weight:600; color:#12212E">Which chains were folded?<br><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:400; color:#B24A22">candidate_chains</span></th>
+        <th style="width:37%; padding:20px 28px; text-align:left; vertical-align:top; font-size:30px; font-weight:600; color:#12212E">What does it measure?<br><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; font-weight:400; color:#B24A22">modules / metrics / concepts</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6"><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px">boltz2.protein_iptm</span><br>0.702</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6; color:#1B2A36">heavy + light + target</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6">HER2–antibody placement confidence<br><span style="font-size:26px; color:#4E5B66">no unit, higher is better</span></td>
+      </tr>
+      <tr>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6"><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px">boltz2.protein_iptm</span><br>0.962</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6; color:#1B2A36">heavy + light</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6">Heavy–light arm placement confidence<br><span style="font-size:26px; color:#4E5B66">no unit, higher is better</span></td>
+      </tr>
+      <tr>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6"><span style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px">structure_analysis_boltz2.<wbr>min_interface_dist</span><br>2.55</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6; color:#6C7A85">not needed</td>
+        <td style="padding:20px 28px; vertical-align:top; border-top:1px solid #DFDDD6">Closest interface contact<br><span style="font-size:26px; color:#4E5B66">ångströms, lower is better</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="width:1680px; font-size:30px; line-height:1.5; color:#4E5B66">The first two scores have the same column header and measure different things. For 197 of the 200 distinct keys, the column header is enough to find the meaning, as in the third row.</p>
 </section>
