@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-19**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-22**.
 
 ## How to keep this file honest
 
@@ -110,7 +110,7 @@ deck format drops a font or size set on part of a table cell, or on a phrase ins
 `<pre>`, so the JSON snippet is a `<p>` with `<br>`. Next: *discriminator* (11), done below.
 
 **2026-12-22: slide 11 (*discriminator*) done** and in the live deck (version `1797983519-13e9`), wording agreed
-with the owner. Title is his: "The chains involved determine the meaning". 779px of 824. Next: *lookup* (12), its own thread.
+with the owner. Title is his: "The chains involved determine the meaning". 779px of 824. Next: *lookup* (12), done below.
 
 - **The body picks up slide 10's two ipTM rows**, and the four orange labels beside the CASE give the chains that reach
   each line. The labels are ours, in Archivo, not part of the SQL; the CASE itself is still verbatim.
@@ -121,6 +121,21 @@ with the owner. Title is his: "The chains involved determine the meaning". 779px
 - **The LEFT JOIN / NULL explanation is off the slide** (owner: secondary to explaining the order). It is still in the
   comments of `sql/candidate_summary.sql`.
 - The footer refers to slide 14 by its title, not its id or number, because the audience never sees the id.
+
+**2026-12-22: slide 12 (*lookup*) rebuilt** around a worked example, 882px of 888. It is the step that joins slides
+10 and 11: key + interface kind picks the catalog row. The top lane is a key that needs nothing else (slide 10's third
+row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
+
+- **Cut:** the ESM/AMPLIFY pair, "the bag" (used nowhere else in the deck) and the footer about asking which tier applies
+  instead of retrying on a miss. That reasoning is still in `app/graphql/context.py` and `docs/graphql-schema.md`.
+- **Known weakness (owner):** it shows that the machinery exists for one module's columns, and a harsh reader could call
+  it fussy. He accepts that. *storage* carries the disclaimer that the other 197 keys weren't all examined, and *predicted-property*
+  (13), the next slide, is a second ambiguous column, from a different module.
+
+**Proposed for slide 14 (*query*), owner has not ruled on it:** slide 12 now holds the three-way fan-out, so 14 repeats
+it. Make its three rows a response with values (run 8's 0.702, run 5's 0.962, and a 0.000), since the query asks for
+`value` and the slide shows none; that ties back to the sorting problem on *finding*. It would need a new title, and
+slide 11's footer quotes the current one, so change both together. Next: *predicted-property* (13), its own thread.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
