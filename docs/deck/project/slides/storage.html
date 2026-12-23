@@ -1,0 +1,25 @@
+<section id="storage" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:48px; justify-content:space-between">
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Appendix</p>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">How the three facets are stored</h2>
+  </div>
+  <div style="display:flex; gap:32px">
+    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The exported score</h3>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidates.scores</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One JSONB object per candidate. The CSV loader writes each non-empty score (value) under its header (key), as a string:</p>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.5; color:#12212E; background:#F1EFE9; border-radius:8px; padding:14px 8px">{<br>"liabilities.total_count": "8",<br>"boltz2.structureFile": "pdb",<br>… }</p>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The chains involved</h3>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">candidate_chains</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">Chains are stored as rows in their own table, with a foreign key back to the parent candidate. Each row holds the chain's sequence and role (heavy, light or target). The SQL view <b>candidate_summary</b> summarizes all of a candidate's chains as a single unit: antibody + target, heavy + light, or single chain.</p>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:36px">
+      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">The units and direction</h3>
+      <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#B24A22">modules / metrics / concepts</p>
+      <p style="font-size:26px; line-height:1.45; color:#4E5B66">One row per metric, with its display name, unit, value type, whether higher or lower is better, and the caveat a reader needs before trusting the number. Of the 144 rows, 28 are hand-curated. The rest have only a key and a value type.</p>
+    </div>
+  </div>
+  <p style="width:1680px; font-size:30px; line-height:1.5; color:#4E5B66">The catalog seeder loads 28 metrics from a hand-curated file, a second script registers the other 116 from the loaded scores, and the CSV loader writes each run's scores and chains whenever an export arrives. For 197 of the 200 distinct keys, the column header is the only facet the resolver needs to find a score's meaning, analogous to reading a spreadsheet's headers. Some of those 197 may not be this simple: I didn't examine all of them. Running a key's model alongside other models, or in a different configuration, could overload its meaning.</p>
+</section>

@@ -1,0 +1,62 @@
+<section id="layers" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:48px; justify-content:space-between">
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">The schema</p>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">A score's full meaning has up to three facets</h2>
+  </div>
+  <div style="background:#FDFCF9; border:1px solid #DFDDD6; display:flex; flex-direction:column">
+    <div style="display:flex; padding:20px 0">
+      <div style="flex:36; display:flex; flex-direction:column; padding:0 28px">
+        <h3 style="font-size:30px; font-weight:600; line-height:1.45; color:#12212E">What is the value?</h3>
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#B24A22">candidates.scores</p>
+      </div>
+      <div style="flex:27; display:flex; flex-direction:column; padding:0 28px">
+        <h3 style="font-size:30px; font-weight:600; line-height:1.45; color:#12212E">Which chains were folded?</h3>
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#B24A22">candidate_chains</p>
+      </div>
+      <div style="flex:37; display:flex; flex-direction:column; padding:0 28px">
+        <h3 style="font-size:30px; font-weight:600; line-height:1.45; color:#12212E">What does it measure?</h3>
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#B24A22">modules / metrics / concepts</p>
+      </div>
+    </div>
+    <div style="display:flex; padding:20px 0; border-top:1px solid #DFDDD6">
+      <div style="flex:36; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#1B2A36">boltz2.protein_iptm</p>
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">0.702</p>
+      </div>
+      <div style="flex:27; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">heavy + light + target</p>
+      </div>
+      <div style="flex:37; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">HER2–antibody placement confidence</p>
+        <p style="font-size:26px; line-height:1.45; color:#4E5B66">no unit, higher is better</p>
+      </div>
+    </div>
+    <div style="display:flex; padding:20px 0; border-top:1px solid #DFDDD6">
+      <div style="flex:36; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#1B2A36">boltz2.protein_iptm</p>
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">0.962</p>
+      </div>
+      <div style="flex:27; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">heavy + light</p>
+      </div>
+      <div style="flex:37; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">Heavy–light arm placement confidence</p>
+        <p style="font-size:26px; line-height:1.45; color:#4E5B66">no unit, higher is better</p>
+      </div>
+    </div>
+    <div style="display:flex; padding:20px 0; border-top:1px solid #DFDDD6">
+      <div style="flex:36; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#1B2A36">structure_analysis_boltz2.<br>min_interface_dist</p>
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">2.55</p>
+      </div>
+      <div style="flex:27; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#6C7A85">not needed</p>
+      </div>
+      <div style="flex:37; display:flex; flex-direction:column; padding:0 28px">
+        <p style="font-size:30px; line-height:1.45; color:#1B2A36">Closest interface contact</p>
+        <p style="font-size:26px; line-height:1.45; color:#4E5B66">ångströms, lower is better</p>
+      </div>
+    </div>
+  </div>
+  <p style="width:1680px; font-size:30px; line-height:1.5; color:#4E5B66">The first two scores have the same column header and measure different things. For 197 of the 200 distinct keys, the column header is enough to find the meaning, as in the third row. For more on how each facet is stored, see the appendix.</p>
+</section>
