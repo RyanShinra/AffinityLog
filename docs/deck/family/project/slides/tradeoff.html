@@ -5,19 +5,20 @@
   </div>
   <div class="split">
     <div class="words">
-      <p class="lead rise">The immune system can attack a drug that looks foreign. “Humanizing” evolves the antibody to look more like a human one, so the body is more likely to ignore it.&nbsp;<br><br>One of the experiments I ran was to humanize Herceptin.</p>
-      <p class="lead rise d1">I predicted the same design before and after humanizing. The value here is the prediction confidence of its grip on HER2. It dropped after being humanized.</p>
+      <p class="lead rise" style="font-size:34px">The immune system can attack a drug that looks foreign. “Humanizing” evolves the antibody to look more like a human one, so the body is more likely to ignore it.</p>
+      <p class="lead rise" style="font-size:34px">My main line of experiments started from Herceptin’s sequence. The AI evolved it into a new, synthetic design, then ran humanization (tweaking the sequence) simulations on it.</p>
+      <p class="lead rise d1" style="font-size:34px">A sequence has no built-in shape, so a separate model predicted how each version folds against HER2. The value here is the prediction confidence of its grip. It dropped after humanizing.</p>
     </div>
-    <div class="row rise d2" style="flex:0 0 820px">
+    <div class="row rise d2" style="flex:0 0 640px">
       <div class="card">
         <p class="small muted">Before</p>
-        <p class="big" style="font-size:120px">0.79</p>
+        <p class="big" style="font-size:96px">0.79</p>
       </div>
       <div class="card">
         <p class="small muted">After humanizing</p>
-        <p class="big" style="font-size:120px; color:var(--accent-soft)">0.70</p>
+        <p class="big" style="font-size:96px; color:var(--accent-soft)">0.70</p>
       </div>
     </div>
   </div>
-  <aside>This is a real design trade-off that drug makers juggle: safety against strength. It’s only a prediction, and part of the drop is the antibody’s own halves fitting less snugly, not just the grip on HER2. But it’s the kind of comparison the database makes easy, and only because it knows both rows folded the same pieces.</aside>
+  <aside>This is a real design trade-off that drug makers juggle: safety against strength. It’s only a prediction, and part of the drop is the antibody’s own halves fitting less snugly, not just the grip on HER2. Both versions are the evolved design from Herceptin’s sequence, before and after humanizing (runs 11 and 8). But it’s the kind of comparison the database makes easy, and only because it knows both rows folded the same pieces.</aside>
 </section>

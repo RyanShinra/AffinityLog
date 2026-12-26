@@ -23,7 +23,7 @@
       <p class="small" style="color:#93c6bb">heavy + light + HER2</p>
     </div>
   </div>
-  <p class="callout rise d3" style="font-size:34px" data-fit="shrink">Same column name ("Placement confidence") every time. Sort by it, and the antibody holding its own hand beats the one actually holding the target. (You're more confident holding your own hand than a basketball)</p>
+  <p class="callout rise d3" style="font-size:34px" data-fit="shrink">Same score (ipTM) every time. Sort by it, and the antibody holding its own hand beats the one actually holding the target. (You're more confident holding your own hand than a basketball)</p>
   <p class="foot">Real predicted structures: blue heavy chain, green light chain, grey HER2, red the predicted contact.</p>
   <aside>The score is called ipTM: the model’s confidence that it placed the separate pieces correctly against each other. It’s one number covering every contact between different pieces. Fold one piece alone and there are no contacts, so zero. Fold the two halves of the antibody arm and they fit together really well, so 0.95. Add HER2 and the number now covers a harder contact too, so it drops. The column name doesn’t tell you which of these you’re looking at.</aside>
 </section>
