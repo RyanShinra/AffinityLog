@@ -1,0 +1,19 @@
+<section id="fix" class="light" data-transition="fade">
+  <div class="head">
+    <p class="eyebrow">The fix</p>
+    <h2>A reading means nothing until you know the reference</h2>
+  </div>
+  <div class="split">
+    <div class="words">
+      <p class="lead rise">A pressure gauge that reads 15 could mean 15 psi above the room or 15 above a vacuum. Same number, different meaning. The answer is written on the gauge face, not in the reading.</p>
+      <p class="lead rise d1">The spreadsheet has no gauge face. But the database knows which pieces were in each prediction, so it works out the reference itself and attaches the right label.</p>
+    </div>
+    <div class="card rise d2" style="flex:0 0 760px; gap:28px">
+      <p class="small muted">The same column, labeled by what was folded</p>
+      <p class="body"><b>heavy + light + HER2</b><br>→ how well it holds the target</p>
+      <p class="body"><b>heavy + light</b><br>→ how well the antibody holds itself together</p>
+      <p class="body"><b>heavy alone</b><br>→ no contact to measure</p>
+    </div>
+  </div>
+  <aside>For the engineers: gauge versus absolute, psig versus psia. The fix is a few lines of SQL that look at which chains each design has and pick the label. I wrote that part myself; it’s where the real decision is. Only 3 of the 200 column names need this. The other 197 mean the same thing every time.</aside>
+</section>

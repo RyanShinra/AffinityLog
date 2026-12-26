@@ -1,0 +1,70 @@
+/* ===== The theme. Change these to evolve the look; every slide reads them. ===== */
+:root {
+  --ink: #12212e;          /* dark background, and headings on light slides */
+  --paper: #f7f6f3;        /* light background */
+  --panel-dark: #1c2e3d;   /* cards on dark slides */
+  --panel-light: #ece9e2;  /* cards on light slides */
+  --accent: #b24a22;       /* eyebrows and highlights on light slides */
+  --accent-soft: #e08a5f;  /* the same accent, lightened for dark slides */
+  --teal: #1f6459;
+  --teal-soft: #6fc9b8;
+  --head-light: #f0efea;   /* headings on dark slides */
+  --body-dark: #dde6ea;    /* body text on dark slides */
+  --muted-dark: #a8bcc4;
+  --body-light: #3e4c57;   /* body text on light slides */
+  --muted-light: #6c7a85;
+  --sans: Archivo, Tahoma, Arial, sans-serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ===== Slide shells ===== */
+section { font-family: var(--sans); padding: 96px 96px 160px; display: flex; flex-direction: column; gap: 48px; box-sizing: border-box; }
+section.dark { background: var(--ink); color: var(--body-dark); }
+section.light { background: var(--paper); color: var(--body-light); }
+
+/* ===== Type scale: 140 / 64 / 40 / 34 / 24 (sized for a TV across a room) ===== */
+.head { display: flex; flex-direction: column; gap: 20px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin: 0; }
+section.dark .eyebrow { color: var(--accent-soft); }
+section.light .eyebrow { color: var(--accent); }
+h1 { font-size: 140px; font-weight: 600; line-height: 1; margin: 0; color: var(--head-light); }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin: 0; }
+section.dark h2 { color: var(--head-light); }
+section.light h2 { color: var(--ink); }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.2; margin: 0; }
+section.dark h3 { color: var(--head-light); }
+section.light h3 { color: var(--ink); }
+.lead { font-size: 40px; line-height: 1.45; margin: 0; }
+.body { font-size: 34px; line-height: 1.45; margin: 0; }
+.small { font-size: 24px; line-height: 1.4; margin: 0; }
+section.dark .muted { color: var(--muted-dark); }
+section.light .muted { color: var(--muted-light); }
+.mono { font-family: var(--mono); }
+.foot { position: absolute; left: 96px; bottom: 64px; width: 1728px; font-size: 24px; line-height: 1.4; margin: 0; }
+section.dark .foot { color: #87a0ac; }
+section.light .foot { color: var(--muted-light); }
+
+/* ===== Cards ===== */
+.row { display: flex; flex-direction: row; gap: 32px; }
+.card { flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 40px; border-radius: 14px; box-sizing: border-box; }
+section.dark .card { background: var(--panel-dark); }
+section.light .card { background: var(--panel-light); }
+.card .big { font-family: var(--mono); font-size: 48px; font-weight: 500; margin: 0; }
+section.dark .card .big { color: var(--teal-soft); }
+section.light .card .big { color: var(--teal); }
+
+/* ===== Two columns: words left, picture right ===== */
+.split { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
+.split .words { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+
+/* ===== Callout line ===== */
+.callout { font-size: 40px; line-height: 1.4; font-weight: 500; margin: 0; padding: 0 0 0 28px; border-left: 6px solid var(--accent); }
+section.dark .callout { color: var(--head-light); border-left-color: var(--accent-soft); }
+section.light .callout { color: var(--ink); }
+
+/* ===== Arrival motion: content rises in, staged ===== */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.rise { animation: rise 500ms ease-out both; }
+.rise.d1 { animation-delay: 120ms; }
+.rise.d2 { animation-delay: 240ms; }
+.rise.d3 { animation-delay: 360ms; }
