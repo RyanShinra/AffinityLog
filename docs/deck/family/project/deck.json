@@ -1,20 +1,60 @@
 {
   "v": 5,
-  "createdOnFiles": { "v": 1, "at": "2026-12-26T17:27:38Z" },
-  "lists": "css",
-  "format": { "v": 1, "shared": ["project/deck.css"] },
-  "title": "AffinityLog, family edition",
+  "attachments": {},
   "cover": "cover",
-  "order": ["cover", "hook", "tool", "picture", "output", "flexible", "finding", "fix", "tradeoff", "teamwork", "future", "thanks"],
-  "sections": {
-    "why": { "description": "Why this matters: a cancer drug, and a tool that designs candidates for one on a computer.", "start": "cover" },
-    "problem": { "description": "What the tool hands back, and why storing it needs flexibility and labels.", "start": "output" },
-    "finding": { "description": "One score means three different things, and how the database tells them apart.", "start": "finding" },
-    "people": { "description": "How Claude and I worked together, and where this could lead.", "start": "teamwork" }
+  "createdOnFiles": {
+    "at": "2026-12-26T17:27:38Z",
+    "v": 1
   },
+  "designSystems": [],
   "faces": {
-    "archivo": { "family": "Archivo", "href": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" },
-    "jetbrains-mono": { "family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" }
+    "archivo": {
+      "family": "Archivo",
+      "href": "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+    }
   },
-  "designSystems": []
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "hook",
+    "picture",
+    "tool",
+    "output",
+    "flexible",
+    "finding",
+    "fix",
+    "tradeoff",
+    "teamwork",
+    "future",
+    "thanks"
+  ],
+  "sections": {
+    "finding": {
+      "description": "One score means three different things, and how the database tells them apart.",
+      "start": "finding"
+    },
+    "people": {
+      "description": "How Claude and I worked together, and where this could lead.",
+      "start": "teamwork"
+    },
+    "problem": {
+      "description": "What the tool hands back, and why storing it needs flexibility and labels.",
+      "start": "output"
+    },
+    "why": {
+      "description": "Why this matters: a cancer drug, and a tool that designs candidates for one on a computer.",
+      "start": "cover"
+    }
+  },
+  "title": "AffinityLog, family edition"
 }

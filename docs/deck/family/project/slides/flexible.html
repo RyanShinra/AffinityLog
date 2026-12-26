@@ -1,18 +1,18 @@
 <section id="flexible" class="light" data-transition="fade">
   <div class="head">
     <p class="eyebrow">The design problem</p>
-    <h2>A fixed form breaks; a junk drawer needs labels</h2>
+    <h2>A fixed structure is too inflexible to cover all possibilities</h2>
   </div>
   <div class="row">
     <div class="card rise">
-      <h3>The usual way: a fixed form</h3>
-      <p class="body">Decide every column up front. Clean and easy to search, but every new recipe brings columns the form doesn’t have, and it breaks.</p>
+      <h3>The usual way: a fixed form (schema)</h3>
+      <p class="body">Decide every column that you want to store up front. Clean and easy to search, but every new recipe brings columns the schema doesn’t have, and it breaks.</p>
     </div>
     <div class="card rise d1">
-      <h3>What I did: a drawer</h3>
+      <h3>What I did: a junk drawer</h3>
       <p class="body">Store each design’s scores as name and value pairs, whatever names arrive. A new recipe needs no changes at all.</p>
     </div>
   </div>
-  <p class="callout rise d2">The catch: a drawer tells you nothing about what’s in it. So the database also keeps a catalog of what each score means, its units, and whether higher is better.</p>
+  <p class="callout rise d2" data-fit="shrink">The catch: a drawer tells you nothing about what’s in it.&nbsp;<br>So the database builds a catalog of tags that explain what each score means, its units, and whether bigger means better. You add these tags everytime you run a new experiment and find new data.</p>
   <aside>The drawer is a single flexible column in Postgres. Storing was the easy part. The hard part was the label, and the next slide is why one label wasn’t enough.</aside>
 </section>
