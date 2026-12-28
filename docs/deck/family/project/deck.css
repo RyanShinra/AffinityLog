@@ -71,6 +71,7 @@ section.light .callout { color: var(--ink); }
 .rise.d2 { animation-delay: 240ms; }
 .rise.d3 { animation-delay: 360ms; }
 
-/* ===== Blue cards: a blue line along its top edge (like the line on a subway sign) ===== */
-section.light .card { border-top: 10px solid var(--accent); }
+/* ===== Blue cards: a blue line one line-width below the top edge, like the white line on a NYC subway sign ===== */
+section.light .card { position: relative; padding-top: 60px; }
+section.light .card::before { content: ""; position: absolute; top: 10px; left: 0; right: 0; height: 10px; background: var(--accent); }
 section.light .callout { border-left-width: 12px; }
