@@ -130,7 +130,9 @@ row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
   instead of retrying on a miss. That reasoning is still in `app/graphql/context.py` and `docs/graphql-schema.md`.
 - **Known weakness (owner):** it shows that the machinery exists for one module's columns, and a harsh reader could call
   it fussy. He accepts that. *storage* carries the disclaimer that the other 197 keys weren't all examined, and *predicted-property*
-  (13), the next slide, is a second ambiguous column, from a different module.
+  (13), the next slide, is a second ambiguous column, from a different module. The footer says both (2026-12-28): the
+  small sample, and "the next slide shows another, from runs 9 and 10". The owner suggested "from an 8th run", but run 8
+  is a loaded run the deck uses elsewhere, and slide 13's data comes from two runs.
 
 **Proposed for slide 14 (*query*), owner has not ruled on it:** slide 12 now holds the three-way fan-out, so 14 repeats
 it. Make its three rows a response with values (run 8's 0.702, run 5's 0.962, and a 0.000), since the query asks for
