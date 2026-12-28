@@ -8,7 +8,7 @@ so it is written for someone reading alone, in Ryan's voice. Edit freely, then r
 This is what I've been up to when I say I'm talking to Claude. The slides go in order: the drug, the tool, the surprise, how I worked, and where it could lead.
 
 ## hook
-An antibody is what your immune system makes after a vaccine. Herceptin is the same kind of molecule, made in a factory and aimed at one target: HER2, which some breast cancers overproduce. I never expected to beat Herceptin. I wanted to see what this kind of tool actually produces.
+An antibody is what your immune system makes after a vaccine. Herceptin is the same kind of molecule, made in a factory and aimed at one target: HER2, which some breast cancers overproduce. I never expected to produce a new drug; I wanted to see what this kind of tool actually produces.
 
 ## picture
 The Y is the antibody. Only the tip of one arm does the grabbing, so the computer models just that tip (solid blue and green) and the piece of HER2 it touches (dark maroon). The tip is built from two protein chains, a heavy one in blue and a light one in green. They come back on slide 7.
