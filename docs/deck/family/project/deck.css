@@ -75,3 +75,7 @@ section.light .callout { color: var(--ink); }
 section.light .card { position: relative; padding-top: 70px; }
 section.light .card::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 15px; background: var(--accent); }
 section.light .callout { border-left-width: 12px; }
+
+/* ===== Click-to-reveal (PowerPoint 1997 edition): add class="fragment" and it waits for a click ===== */
+.fragment { opacity: 0; transform: translateY(16px); }
+.fragment.visible { opacity: 1; transform: none; transition: opacity 400ms ease-out, transform 400ms ease-out; }
