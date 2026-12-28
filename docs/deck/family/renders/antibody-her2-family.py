@@ -4,7 +4,7 @@ W,H=1340,720
 HC,LC,TC,EP="#58a6ff","#3fb950","#7a1f2b","#f85149"
 TC_OFF="#a5797e"  # desaturated maroon: HER2 left out of the prediction
 CELL,CELL_EDGE,CELL_INK="#e3d3d4","#a5797e","#5c2a31"
-INK,MUTED,BG="#12212e","#4e5b66","#f7f6f3"
+INK,MUTED,BG="#0f1b2d","#4e5b66","#ffffff"
 PALE=0.28
 Hx=1010-120; M=520
 R=-30

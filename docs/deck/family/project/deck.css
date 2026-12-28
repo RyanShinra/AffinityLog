@@ -3,9 +3,10 @@
   --ink: #0f1b2d;          /* dark background, and headings on light slides */
   --paper: #ffffff;        /* light background */
   --panel-dark: #1a2a42;   /* cards on dark slides */
-  --panel-light: #eef2f7;  /* cards on light slides */
+  --panel-light: #e4ecff;  /* cards on light slides */
   --accent: #2457c5;       /* eyebrows and highlights on light slides */
   --accent-soft: #86a8ff;  /* the same accent, lightened for dark slides */
+  --warn: #b24a22;         /* a number that misleads or drops */
   --teal: #0b7d62;
   --teal-soft: #4fd1a5;
   --head-light: #f3f6fb;   /* headings on dark slides */
@@ -68,3 +69,7 @@ section.light .callout { color: var(--ink); }
 .rise.d1 { animation-delay: 120ms; }
 .rise.d2 { animation-delay: 240ms; }
 .rise.d3 { animation-delay: 360ms; }
+
+/* ===== Blue cards: a blue line along its top edge (like the line on a subway sign) ===== */
+section.light .card { border-top: 10px solid var(--accent); }
+section.light .callout { border-left-width: 12px; }
