@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-22**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-28**.
 
 ## How to keep this file honest
 
@@ -122,7 +122,7 @@ with the owner. Title is his: "The chains involved determine the meaning". 779px
   comments of `sql/candidate_summary.sql`.
 - The footer refers to slide 14 by its title, not its id or number, because the audience never sees the id.
 
-**2026-12-22: slide 12 (*lookup*) rebuilt** around a worked example, 882px of 888. It is the step that joins slides
+**2026-12-28: slide 12 (*lookup*) done** (owner) and in the live deck (version `1798489910-7151`). Rebuilt around a worked example, 882px of 888. It is the step that joins slides
 10 and 11: key + interface kind picks the catalog row. The top lane is a key that needs nothing else (slide 10's third
 row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
 
@@ -133,6 +133,8 @@ row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
   (13), the next slide, is a second ambiguous column, from a different module. The footer says both (2026-12-28): the
   small sample, and "the next slide shows another, from runs 9 and 10". The owner suggested "from an 8th run", but run 8
   is a loaded run the deck uses elsewhere, and slide 13's data comes from two runs.
+- **Voice rule from this slide, for the rest of the pass:** "I" for the owner's decisions, the program ("the API", "the
+  view") for runtime work, plain "has", "is" or "store" for data and tables. Scores don't "arrive".
 
 **Proposed for slide 14 (*query*), owner has not ruled on it:** slide 12 now holds the three-way fan-out, so 14 repeats
 it. Make its three rows a response with values (run 8's 0.702, run 5's 0.962, and a 0.000), since the query asks for
