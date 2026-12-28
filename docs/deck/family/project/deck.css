@@ -53,6 +53,7 @@ section.light .card { background: var(--panel-light); }
 .card .big { font-family: var(--mono); font-size: 48px; font-weight: 500; margin: 0; }
 section.dark .card .big { color: var(--teal-soft); }
 section.light .card .big { color: var(--accent); }
+section.light .card h3 { color: var(--accent); }
 
 /* ===== Two columns: words left, picture right ===== */
 .split { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
