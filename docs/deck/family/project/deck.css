@@ -1,18 +1,18 @@
 /* ===== The theme. Change these to evolve the look; every slide reads them. ===== */
 :root {
-  --ink: #12212e;          /* dark background, and headings on light slides */
-  --paper: #f7f6f3;        /* light background */
-  --panel-dark: #1c2e3d;   /* cards on dark slides */
-  --panel-light: #ece9e2;  /* cards on light slides */
-  --accent: #b24a22;       /* eyebrows and highlights on light slides */
-  --accent-soft: #e08a5f;  /* the same accent, lightened for dark slides */
-  --teal: #1f6459;
-  --teal-soft: #6fc9b8;
-  --head-light: #f0efea;   /* headings on dark slides */
-  --body-dark: #dde6ea;    /* body text on dark slides */
-  --muted-dark: #a8bcc4;
-  --body-light: #3e4c57;   /* body text on light slides */
-  --muted-light: #6c7a85;
+  --ink: #0f1b2d;          /* dark background, and headings on light slides */
+  --paper: #ffffff;        /* light background */
+  --panel-dark: #1a2a42;   /* cards on dark slides */
+  --panel-light: #eef2f7;  /* cards on light slides */
+  --accent: #2457c5;       /* eyebrows and highlights on light slides */
+  --accent-soft: #86a8ff;  /* the same accent, lightened for dark slides */
+  --teal: #0b7d62;
+  --teal-soft: #4fd1a5;
+  --head-light: #f3f6fb;   /* headings on dark slides */
+  --body-dark: #d9e2ee;    /* body text on dark slides */
+  --muted-dark: #9fb0c6;
+  --body-light: #33404d;   /* body text on light slides */
+  --muted-light: #6b7785;
   --sans: Archivo, Tahoma, Arial, sans-serif;
   --mono: 'JetBrains Mono', 'Courier New', monospace;
 }
