@@ -20,7 +20,7 @@ Same rule as the main deck: these files are the source of record, the page is a 
 
 | slide | asset | source |
 |---|---|---|
-| picture | `dbc514398ff935865895d1d33977c7d1` | copied from the main deck's *molecule* image |
+| picture | `b95397399114e05cd5bca5053e6e0160` | `renders/antibody-her2-family.png`, from `renders/antibody-her2-family.py` (a variant of the main deck's schematic: maroon HER2, a curved cell, no chain labels) |
 | finding | `827a5dfed6a87b0b1bd906c1cfeedfbf` | `renders/single-cropped.png` |
 | finding | `476603cdfceea628bda04a7149a29ec2` | `renders/pair-cropped.png` |
 | finding | `fb19c904252e1d6c39c7c742e5ad3f87` | `renders/complex-cropped.png` |
