@@ -13,5 +13,5 @@
     <tr><td>Scores with a null <span style="font-family:'JetBrains Mono', 'Courier New', monospace">metric</span></td><td style="color:#1F6459">0</td></tr>
     <tr><td>Numeric scores with a null <span style="font-family:'JetBrains Mono', 'Courier New', monospace">numericValue</span></td><td><span style="color:#1F6459">0</span> of 995</td></tr>
   </table>
-  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Both zeroes are circular. I derived the catalog from this full set of results, and inferred each metric's value type from these very strings. An export from a new recipe can break both, so I made the metric field nullable and the numeric parse defensive. An unknown key then costs one null, and every candidate still comes back.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Both zeroes are circular. I derived the catalog from this full set of results, and inferred each metric's value type from these very strings. An export from a new recipe can break both, so I made the metric field nullable and the numeric parse defensive. An unknown key then costs one null, and the API still returns every candidate.</p>
 </section>
