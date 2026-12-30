@@ -2,6 +2,7 @@
   <div style="display:flex; flex-direction:column; gap:24px">
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Verification · 19 September 2026</p>
     <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Of course they're zero — I made them that way</h2>
+    <p style="font-size:28px; line-height:1.45; color:#4E5B66">The query on the previous slide asked for the boltz2 scores only. Asked for every score, the API returns 1,132, and I checked each one against the catalog.</p>
   </div>
   <table style="font-family:Archivo, Tahoma, Arial, sans-serif; font-size:26px; color:#1B2A36; border:1px solid #DFDDD6">
     <tr>
@@ -13,5 +14,5 @@
     <tr><td>Keys with no matching metric</td><td style="color:#1F6459">0</td></tr>
     <tr><td>Numeric values that fail to parse</td><td><span style="color:#1F6459">0</span> of 995</td></tr>
   </table>
-  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Both zeroes are circular. I derived the catalog from this corpus, and inferred each metric's value type from these very strings. An export from a new recipe can break both, so I made the metric field nullable and the numeric parse defensive. An unknown key then costs one null, and every candidate still comes back.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Both zeroes are circular. I derived the catalog from this full set of results, and inferred each metric's value type from these very strings. An export from a new recipe can break both, so I made the metric field nullable and the numeric parse defensive. An unknown key then costs one null, and every candidate still comes back.</p>
 </section>
