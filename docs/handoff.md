@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-28**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-30**.
 
 ## How to keep this file honest
 
@@ -139,7 +139,20 @@ row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
 **Proposed for slide 14 (*query*), owner has not ruled on it:** slide 12 now holds the three-way fan-out, so 14 repeats
 it. Make its three rows a response with values (run 8's 0.702, run 5's 0.962, and a 0.000), since the query asks for
 `value` and the slide shows none; that ties back to the sorting problem on *finding*. It would need a new title, and
-slide 11's footer quotes the current one, so change both together. Next: *predicted-property* (13), its own thread.
+slide 11's footer quotes the current one, so change both together. *predicted-property* (13) is done, below.
+
+**2026-12-30: slide 13 (*predicted-property*) done** and in the live deck (version `1798659367-0237`), wording worked out with the
+owner. 877px of 888. It is now the same picture as slide 12: a key plus one more fact, the sub-experiment ID, gives the meaning.
+
+- **Title** is "Five properties under one column header". "Decoded elsewhere" sounded like a spy film, and "The property names
+  aren't in the export" made him ask "what property names?".
+- **"Interface kind" is kept off this slide.** The chains are what the reader already knows (slide 11's title). Slide 12 keeps
+  the phrase; a "Kind of interface" label over its middle column is an option for the styling pass (6px spare).
+- **Not a join table.** Each sub-experiment has one property and is one `experiments` row, whose `params` already has the
+  `experimentId`, so loading runs 9 and 10 means storing the property name there too. That is a loader change, not started.
+- **Off the slide:** `rebuild_rosetta_stone.py` reproduces the hand-made mapping 10 of 10 (`docs/schema-stress-log.md`).
+
+Next: *query* (14), its own thread, starting with the owner's ruling on the proposal above.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach

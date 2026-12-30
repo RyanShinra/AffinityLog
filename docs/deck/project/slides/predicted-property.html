@@ -1,26 +1,58 @@
-<section id="predicted-property" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px 96px 160px; display:flex; flex-direction:column; gap:36px">
+<section id="predicted-property" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px 96px 96px; display:flex; flex-direction:column; gap:28px">
   <div style="display:flex; flex-direction:column; gap:24px">
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">The case I left out</p>
-    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">One key, five properties, decoded elsewhere</h2>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Five properties under one column header</h2>
   </div>
-  <p style="font-size:30px; line-height:1.4; color:#4E5B66">Runs 9 and 10 send five properties through one column, <b>esm2propertypredictor.predicted_property</b>. The header names none of them. Which one a row holds is decided by its sub-experiment.</p>
-  <div style="display:flex; gap:40px; align-items:flex-start">
-    <table style="width:820px; font-family:Archivo, Tahoma, Arial, sans-serif; font-size:26px; color:#1B2A36; border:1px solid #DFDDD6">
-      <tr>
-        <th style="width:46%; text-align:left; color:#4E5B66">experimentId</th>
-        <th style="width:30%; text-align:left; color:#4E5B66">Property</th>
-        <th style="width:24%; text-align:left; color:#4E5B66">Value, H</th>
-      </tr>
-      <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">421f4ccf…</td><td>thermal stability</td><td>0.560</td></tr>
-      <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">77eb9ff9…</td><td>degradation</td><td>0.576</td></tr>
-      <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">d8028881…</td><td>immunogenicity</td><td>0.923</td></tr>
-      <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">a5fc5474…</td><td>hydrophobicity</td><td>0.439</td></tr>
-      <tr><td style="font-family:'JetBrains Mono', 'Courier New', monospace">90eb5dfc…</td><td>solubility</td><td>0.684</td></tr>
-    </table>
-    <div style="flex:1; display:flex; flex-direction:column; gap:14px; background:#FDFCF9; border:1px solid #C9A38E; border-radius:14px; padding:32px 36px">
-      <h3 style="font-size:30px; font-weight:600; line-height:1.25; color:#12212E">Why it isn't loaded</h3>
-      <p style="font-size:26px; line-height:1.45; color:#4E5B66">The stated reason was that the ESM2 recipe folds nothing, so there is no structure to pair these with. The better reason is this slide. The kind of fold is derived from chain rows the database already holds. This mapping is held nowhere: the export carries the sub-experiment ID and not its name, so the decode above comes from a spreadsheet I kept by hand off the console.</p>
-    </div>
+  <p style="font-size:30px; line-height:1.45; color:#4E5B66">Runs 9 and 10 have another ambiguous key, from a different module. Run 9 had five sub-experiments on a single heavy–light pair, each of which predicted a different property. The key and the chains together still match all five properties.</p>
+  <div style="display:flex; flex-direction:column; gap:16px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:24px 32px">
+      <p style="font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#B24A22">The key needs the sub-experiment · run 9</p>
+      <div style="display:flex; gap:16px; align-items:stretch">
+        <div style="width:452px; display:flex; flex-direction:column; gap:8px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:20px 24px">
+          <p style="font-size:24px; line-height:1.3; color:#6C7A85">Key</p>
+          <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.35; color:#12212E">esm2propertypredictor.<br>predicted_property.H</p>
+          <p style="font-size:24px; line-height:1.35; color:#4E5B66">could be any of five properties</p>
+        </div>
+        <p style="width:44px; align-self:center; text-align:center; font-size:40px; line-height:1; color:#4E5B66">+</p>
+        <div style="flex:1; display:flex; flex-direction:column; gap:12px">
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="width:424px; font-size:24px; line-height:1.3; color:#6C7A85">Sub-experiment ID, in the export</p>
+            <p style="width:44px; font-size:24px; line-height:1.3; color:#6C7A85"></p>
+            <p style="flex:1; font-size:24px; line-height:1.3; color:#6C7A85">Property, from the console</p>
+            <p style="width:180px; font-size:24px; line-height:1.3; color:#6C7A85">Value</p>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="font-family:'JetBrains Mono', 'Courier New', monospace; width:424px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">421f4ccf…</p>
+            <p style="width:44px; text-align:center; font-size:40px; line-height:1; color:#4E5B66">→</p>
+            <p style="flex:1; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E; font-weight:600">thermal stability</p>
+            <p style="width:180px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">0.560</p>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="font-family:'JetBrains Mono', 'Courier New', monospace; width:424px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">77eb9ff9…</p>
+            <p style="width:44px; text-align:center; font-size:40px; line-height:1; color:#4E5B66">→</p>
+            <p style="flex:1; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E; font-weight:600">degradation</p>
+            <p style="width:180px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">0.576</p>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="font-family:'JetBrains Mono', 'Courier New', monospace; width:424px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">d8028881…</p>
+            <p style="width:44px; text-align:center; font-size:40px; line-height:1; color:#4E5B66">→</p>
+            <p style="flex:1; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E; font-weight:600">immunogenicity</p>
+            <p style="width:180px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">0.923</p>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="font-family:'JetBrains Mono', 'Courier New', monospace; width:424px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">a5fc5474…</p>
+            <p style="width:44px; text-align:center; font-size:40px; line-height:1; color:#4E5B66">→</p>
+            <p style="flex:1; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E; font-weight:600">hydrophobicity</p>
+            <p style="width:180px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">0.439</p>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center">
+            <p style="font-family:'JetBrains Mono', 'Courier New', monospace; width:424px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">90eb5dfc…</p>
+            <p style="width:44px; text-align:center; font-size:40px; line-height:1; color:#4E5B66">→</p>
+            <p style="flex:1; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E; font-weight:600">solubility</p>
+            <p style="width:180px; background:#F7F6F3; border:1px solid #DFDDD6; border-radius:10px; padding:8px 24px; font-size:26px; line-height:1.35; color:#12212E">0.684</p>
+          </div>
+        </div>
+      </div>
   </div>
-  <p style="position:absolute; left:96px; bottom:64px; width:1728px; font-size:24px; line-height:1.4; color:#6C7A85">Loading these two runs takes the corpus from 200 keys to 204, and makes the claim on the slide before this one false.</p>
+  <p style="font-size:26px; line-height:1.45; color:#4E5B66">The property names are only on each sub-experiment's page in the Bio Discovery console. I opened all ten and copied them out. Because these runs don't have predicted structures, I didn't include them in the database. To include them, I'd need to store the property name with each sub-experiment.</p>
+  <p style="font-size:24px; line-height:1.4; color:#6C7A85">The light chain's key, ending in _property.L, is ambiguous in the same way. Loading both runs would add four keys, for 204 in all.</p>
 </section>
