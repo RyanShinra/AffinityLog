@@ -178,7 +178,7 @@ item below).
 | 10 | discriminator | Telling the three apart | The chains involved determine the meaning |
 | 11 | lookup | When the header isn't enough | Resolving ambiguous header names |
 | 12 | predicted-property | The same disease, a different cure | Five properties under one column header (revised 2026-12-30) |
-| 13 | query | The query this was built for | One key, three display names |
+| 13 | query | The query this was built for | Three ipTM values in one API response (revised 2026-12-30) |
 | 14 | measured | Measured against the corpus | Of course they're zero — I made them that way |
 | 15 | stack | The stack, briefly | Two heads on one app, on purpose |
 | 16 | checks | Checks that covered less than they claimed | HELD — whole slide needs rework |

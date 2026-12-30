@@ -136,10 +136,17 @@ row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
 - **Voice rule from this slide, for the rest of the pass:** "I" for the owner's decisions, the program ("the API", "the
   view") for runtime work, plain "has", "is" or "store" for data and tables. Scores don't "arrive".
 
-**Proposed for slide 14 (*query*), owner has not ruled on it:** slide 12 now holds the three-way fan-out, so 14 repeats
-it. Make its three rows a response with values (run 8's 0.702, run 5's 0.962, and a 0.000), since the query asks for
-`value` and the slide shows none; that ties back to the sorting problem on *finding*. It would need a new title, and
-slide 11's footer quotes the current one, so change both together. *predicted-property* (13) is done, below.
+**2026-12-30: slide 14 (*query*) done** (owner: "Looks fine, actually") and in the live deck. Title "Three ipTM values in one
+API response"; slide 11's footer now quotes it. The three rows are a real response, not typed in: runs 5, 8 and 3, highest value
+first, values as the API returns them (strings, full precision). The query fields that feed the columns (`interfaceKind`, `value`,
+`metric { displayName }`) are picked out in the eyebrow orange, as are the column headers (owner's idea). 864px of 888.
+
+- **Display names are still ahead of the code.** The live API returns "HER2 binding confidence", "Heavy-light pairing confidence"
+  and "ipTM (no interface)"; the slide shows the revised names, with a footnote. The rename in `seed/catalog.json` is still open.
+- **How the response was produced without Docker:** a cloud container has Postgres 16 installed. `initdb` as user `postgres`,
+  start it on a spare port, `alembic upgrade head`, the corpus loader and the four seeders (144 metrics, matches), then uvicorn.
+- **Found while checking:** the heavy-light pairing metric is `HIGHER_IS_BETTER` in the catalog, so `direction` alone would not
+  keep those rows out of a HER2 ranking. Only the display name (and `interfaceKind`) separates them.
 
 **2026-12-30: slide 13 (*predicted-property*) done** and in the live deck (version `1798659367-0237`), wording worked out with the
 owner. 877px of 888. It is now the same picture as slide 12: a key plus one more fact, the sub-experiment ID, gives the meaning.
@@ -152,7 +159,7 @@ owner. 877px of 888. It is now the same picture as slide 12: a key plus one more
   `experimentId`, so loading runs 9 and 10 means storing the property name there too. That is a loader change, not started.
 - **Off the slide:** `rebuild_rosetta_stone.py` reproduces the hand-made mapping 10 of 10 (`docs/schema-stress-log.md`).
 
-Next: *query* (14), its own thread, starting with the owner's ruling on the proposal above.
+Next: *measured* (15), its own thread.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
