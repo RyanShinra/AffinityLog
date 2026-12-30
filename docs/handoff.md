@@ -139,7 +139,7 @@ row); the bottom lane fans `boltz2.protein_iptm` out over the three kinds.
 **2026-12-30: slide 14 (*query*) done** (owner: "Looks fine, actually") and in the live deck (version `1798660502-55d2`). Title "Three ipTM values in one
 API response"; slide 11's footer now quotes it. The three rows are a real response, not typed in: runs 5, 8 and 3, highest value
 first, values as the API returns them (strings, full precision). The query fields that feed the columns (`interfaceKind`, `value`,
-`metric { displayName }`) are picked out in the eyebrow orange, as are the column headers (owner's idea). 864px of 888.
+`metric { displayName }`) each have their own colour (yellow, violet, blue), matched by their column headers (owner's idea), chosen to stay clear of the row colours. 864px of 888.
 
 - **Display names are still ahead of the code.** The live API returns "HER2 binding confidence", "Heavy-light pairing confidence"
   and "ipTM (no interface)"; the slide shows the revised names, with a footnote. The rename in `seed/catalog.json` is still open.
