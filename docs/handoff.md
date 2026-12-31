@@ -175,9 +175,10 @@ from the slide (owner, deck-wide: say "full set of results").
 request, between *measured* and *stack*, to connect the flexible JSONB column to the machinery it made necessary.
 **Every slide from *stack* on shifts by one: *stack* is 17, *locks* is 20, *storage* is 24.** The slide refers to
 slides 15 and 20 by number, so update those if the order changes. Eyebrow and body include the owner's edits.
-*checks* and *witness* are left off on purpose: flexibility did not cause them. Two wording questions are open with
-the owner: "Safe-thread locks" (asyncio locks guard tasks, not threads), and "the same treatment as the interface
-kinds" (197 of 200 keys need only a catalog row).
+*checks* and *witness* are left off on purpose: flexibility did not cause them. Wording
+settled with the owner the same day: "Async locks" (asyncio locks guard tasks, not threads), and the left-hand
+paragraph says a score's meaning is stored in the catalog rather than implied by the schema (197 of the 200 loaded
+keys need only a catalog row; three also need the interface kind).
 
 **Next, from the owner (2026-12-31): the slides after 16 all need work**, and the deck needs a diet later because it
 is getting long.

@@ -12,14 +12,14 @@
         <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#8F3816; background:#FBE6DC; border:2px dashed #B24A22; border-radius:8px; padding:8px 14px">"newtool.score": "n/a"</p>
         <p style="font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.5; color:#12212E">}</p>
       </div>
-      <p style="font-size:28px; line-height:1.45; color:#4E5B66">The JSONB column stores the new key without a DB migration. Like many columns, the new key's name doesn't imply its meaning. It will need the same treatment as the interface kinds.</p>
+      <p style="font-size:28px; line-height:1.45; color:#4E5B66">The JSONB column stores the new key without a DB migration. The meaning of a score is stored in the catalog, rather than implied by the schema, like you'd find in a classic relational database. The new key will need its own catalog row, and a few keys need the interface kind as well.</p>
     </div>
     <x-shape kind="arrow-right" style="width:84px; height:44px; margin-top:272px; background:#B24A22"></x-shape>
     <div style="flex:1; display:flex; flex-direction:column; gap:24px">
       <h3 style="font-size:32px; font-weight:600; line-height:1.25; color:#12212E">What the code takes on</h3>
       <div style="display:flex; flex-direction:column; gap:10px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:26px 32px">
         <h3 style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Look up meaning on every request</h3>
-        <p style="font-size:26px; line-height:1.4; color:#4E5B66">Resolvers share one copy of the catalog and the interface kinds. Safe-thread locks keep them from building it twice. <b>Slide 20</b></p>
+        <p style="font-size:26px; line-height:1.4; color:#4E5B66">Resolvers share one copy of the catalog and the interface kinds. Async locks keep them from building it twice. <b>Slide 20</b></p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; background:#FDFCF9; border:1px solid #DFDDD6; border-radius:14px; padding:26px 32px">
         <h3 style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Enforce a rule the schema can't express</h3>
