@@ -161,6 +161,18 @@ owner. 877px of 888. It is now the same picture as slide 12: a key plus one more
 
 Next: *measured* (15), its own thread.
 
+**2026-12-31: slide 15 (*measured*) reworked with the owner and republished.** Title is the owner's:
+"Nullable fields allow for future expansion" (the old "Of course they're zero — I made them that way"
+was a wry aside about numbers a cold reader had not seen yet). Eyebrow "Designing for new exports".
+A bridge line under the title picks up slide 14's query ("During testing, I widened the previous
+slide's query..."). Table cut to three rows: 1,132 scores, 0 null `metric`, 0 of 995 null
+`numericValue` (1,132 and 200 keys re-counted from the seven CSVs). The closing paragraph leads with
+future exports, keeps the circularity caveat in the middle, and ends on the nullable fields. The owner
+wants to revisit its last clause ("and the API still returns every candidate") later. "Corpus" is gone
+from the slide (owner, deck-wide: say "full set of results").
+
+Next: *stack* (16), its own thread.
+
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
