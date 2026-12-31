@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-30**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-31**.
 
 ## How to keep this file honest
 
@@ -171,7 +171,16 @@ future exports, keeps the circularity caveat in the middle, and ends on the null
 wants to revisit its last clause ("and the API still returns every candidate") later. "Corpus" is gone
 from the slide (owner, deck-wide: say "full set of results").
 
-Next: *stack* (16), its own thread.
+**2026-12-31: new slide 16, *flexibility* ("Flexible storage moves work into the code").** Added at the owner's
+request, between *measured* and *stack*, to connect the flexible JSONB column to the machinery it made necessary.
+**Every slide from *stack* on shifts by one: *stack* is 17, *locks* is 20, *storage* is 24.** The slide refers to
+slides 15 and 20 by number, so update those if the order changes. Eyebrow and body include the owner's edits.
+*checks* and *witness* are left off on purpose: flexibility did not cause them. Two wording questions are open with
+the owner: "Safe-thread locks" (asyncio locks guard tasks, not threads), and "the same treatment as the interface
+kinds" (197 of 200 keys need only a catalog row).
+
+**Next, from the owner (2026-12-31): the slides after 16 all need work**, and the deck needs a diet later because it
+is getting long.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach

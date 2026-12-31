@@ -1,6 +1,6 @@
 # The project overview deck
 
-Twenty-two slides explaining AffinityLog end to end: what it ingests, the finding that drove the
+Twenty-four slides explaining AffinityLog end to end: what it ingests, the finding that drove the
 schema, and how the API came to serve it. Built 2026-09-20, after the ScoreEntry chapter merged.
 
 The deck is published as a private Artifact:
@@ -46,12 +46,12 @@ is the one thing the shared layout exists to prevent.
 Slide order, which `deck.json` also states:
 
 ```
-cover  no-api  molecule  terms  corpus  anatomy  humanization  finding  layers
-discriminator  lookup  query  measured  stack  checks  witness  locks
+cover  no-api  molecule  terms  models  corpus  anatomy  humanization  finding  layers
+discriminator  lookup  predicted-property  query  measured  flexibility  stack  checks  witness  locks
 snapshot  open  close  storage
 ```
 
-Five sections: **premise** (cover), **finding** (finding), **engineering** (stack), **close** (open),
+Five sections: **premise** (cover), **finding** (finding), **engineering** (flexibility), **close** (open),
 **appendix** (storage).
 
 ---

@@ -19,6 +19,7 @@
     "predicted-property",
     "query",
     "measured",
+    "flexibility",
     "stack",
     "checks",
     "witness",
@@ -38,8 +39,8 @@
       "start": "finding"
     },
     "engineering": {
-      "description": "How it was built: the stack, the checks that lied, the lock design, and the schema contract.",
-      "start": "stack"
+      "description": "What flexible storage costs, then how it was built: the stack, the checks that lied, the lock design, and the schema contract.",
+      "start": "flexibility"
     },
     "close": {
       "description": "What is still open, and what the project set out to demonstrate.",
