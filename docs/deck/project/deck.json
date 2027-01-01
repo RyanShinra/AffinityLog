@@ -1,6 +1,9 @@
 {
   "v": 4,
-  "createdOnFiles": { "v": 1, "at": "2026-09-20T16:00:00Z" },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-09-20T16:00:00Z"
+  },
   "title": "AffinityLog",
   "cover": "cover",
   "order": [
@@ -20,14 +23,13 @@
     "query",
     "measured",
     "flexibility",
-    "stack",
     "checks",
-    "witness",
     "locks",
-    "snapshot",
     "open",
     "close",
-    "storage"
+    "storage",
+    "stack",
+    "snapshot"
   ],
   "sections": {
     "premise": {
@@ -39,7 +41,7 @@
       "start": "finding"
     },
     "engineering": {
-      "description": "What flexible storage costs, then how it was built: the stack, the checks that lied, the lock design, and the schema contract.",
+      "description": "What flexible storage costs, then how it was built: the checks that lied and the lock design.",
       "start": "flexibility"
     },
     "close": {
@@ -47,7 +49,7 @@
       "start": "open"
     },
     "appendix": {
-      "description": "How each facet of a score is stored and loaded.",
+      "description": "How each facet of a score is stored, the stack, and the schema snapshot.",
       "start": "storage"
     }
   },
