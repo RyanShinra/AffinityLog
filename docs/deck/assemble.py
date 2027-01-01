@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
@@ -70,6 +71,64 @@ def with_local_images(html: str) -> str:
         return f'src="{(RENDERS / name).as_uri()}"'
 
     return re.sub(r'src="/_blob/([0-9a-f]+)"', swap, html)
+
+
+def _attr(tag: str, name: str) -> str:
+    return exactly_one(re.compile(rf'\b{name}="([^"]*)"'), tag, f"{name} in {tag}").group(1)
+
+
+def _css(tag: str, name: str) -> str:
+    what = f"{name} in {tag}"
+    return exactly_one(re.compile(rf'(?<=[";\s]){name}:([^;"]+)'), tag, what).group(1).strip()
+
+
+def _connector(tag: str) -> str:
+    """A straight line with an open head at its end, in the host <div>'s coordinates."""
+    x1, y1, x2, y2 = (float(_attr(tag, n)) for n in ("x1", "y1", "x2", "y2"))
+    width = float(_css(tag, "border-width").removesuffix("px"))
+    length, angle = math.hypot(x2 - x1, y2 - y1), math.degrees(math.atan2(y2 - y1, x2 - x1))
+    head = width * 3.5
+    return (
+        '<svg width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible">'
+        f'<path transform="translate({x1} {y1}) rotate({angle})" '
+        f'd="M0 0H{length}M{length - head} {-head}L{length} 0L{length - head} {head}" '
+        f'fill="none" stroke="{_css(tag, "color")}" stroke-width="{width}" '
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    )
+
+
+def _shape(tag: str) -> str:
+    if _attr(tag, "kind") != "arrow-right":
+        raise SystemExit(f"no drawing for {tag}")
+    # The head is the last 40% of the length (format.md, Shapes & icons).
+    return (
+        f'<div style="{_attr(tag, "style")};flex-shrink:0;'
+        'clip-path:polygon(0 25%,60% 25%,60% 0,100% 50%,60% 100%,60% 75%,0 75%)"></div>'
+    )
+
+
+def _icon(tag: str) -> str:
+    if _attr(tag, "name") != "Lock":
+        raise SystemExit(f"no drawing for {tag}")
+    return (
+        f'<svg viewBox="0 0 24 24" style="{_attr(tag, "style")};flex-shrink:0" fill="none" '
+        'stroke="currentColor" stroke-width="2" stroke-linejoin="round">'
+        '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    )
+
+
+def with_drawn_tags(html: str) -> str:
+    """Draw the Slides-only tags, which a plain browser silently leaves blank."""
+    drawings = {"connector": _connector, "shape": _shape, "icon": _icon}
+
+    def draw(m: re.Match[str]) -> str:
+        return drawings[m.group(1)](m.group(0))
+
+    html = re.sub(r"<x-(connector|shape|icon)\b[^>]*></x-\1>", draw, html)
+    left = re.search(r"<x-[^>]*>", html)
+    if left:
+        raise SystemExit(f"no drawing for {left.group(0)}")
+    return html
 
 
 def page(section: str, fonts: Path) -> str:
@@ -140,7 +199,7 @@ def main() -> None:
     for slide_id in order:
         merged = merge(slide_id)
         (slides_dir / f"{slide_id}.html").write_text(merged)
-        sections.append(with_local_images(merged))
+        sections.append(with_drawn_tags(with_local_images(merged)))
 
     html_file = args.out / "deck.html"
     html_file.write_text(page("\n".join(sections), args.fonts.resolve()))
