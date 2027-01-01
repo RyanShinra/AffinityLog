@@ -1,7 +1,7 @@
 # Handoff — where the work is, and what is next
 
 **A living doc.** It says what is in flight and what is next, so the next session (Mac, PC or
-cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12-31**.
+cloud) doesn't have to rebuild that from chat scrollback. Last updated **2027-01-01**.
 
 ## How to keep this file honest
 
@@ -21,7 +21,7 @@ cloud) doesn't have to rebuild that from chat scrollback. Last updated **2026-12
 
 **Gate: the arc review comes first** (`docs/deck/arc.md`). The audience and the read-alone format
 are decided. Decided: thesis plus method, with the method named up front, and a teaser on the cover
-rather than a cold open (both live, see `arc.md`). Rows 3, 5 and 6 wait on the arc, because they
+rather than a cold open (both live, see `arc.md`). Row 6 waits on the arc, because it
 may move or merge.
 
 **Cover rewrite: done, published 2026-12-10.** The decisions and the facts behind each clause are
@@ -180,20 +180,18 @@ settled with the owner the same day: "Async locks" (asyncio locks guard tasks, n
 paragraph says a score's meaning is stored in the catalog rather than implied by the schema (197 of the 200 loaded
 keys need only a catalog row; three also need the interface kind).
 
-**Next, from the owner (2026-12-31): the slides after 16 all need work**, and the deck needs a diet later because it
-is getting long.
+**2027-01-01: slides 17 on trimmed and rewritten, reviewed by the owner, merged and in the live deck** (version
+`1798833339-daf7`). The deck is 20 slides plus a 3-slide appendix (*storage*, *stack*, *snapshot*). *witness* is gone; its
+story is one table row on *checks*. This answers the owner's 2026-12-31 notes that everything after 16 needed work and that
+the deck needed a diet.
 
-**2027-01-01: diet and voice pass on slides 17 on, on branches, NOT in the live deck or on `portfolio-deck`.**
-`claude/project-thread-vuvnkf` has the diet (*witness* merged into *checks*; *stack* and *snapshot* moved to the appendix).
-`claude/deck-voice-17-on` branches from it and rewrites *checks* through *snapshot* in the owner's voice; he hasn't reviewed
-the wording. Preview: <https://claude.ai/artifact/ATzwxi38ZCseE34c4StHsx>. Three facts were corrected on the way: CSV upload
-over REST isn't built (*stack* said it was), the Alembic logger case failed in the suite rather than passing (row dropped),
-and the two things the schema snapshot "caught" were deliberate trials. If adopted, this settles items 3, 5 and 6 below
-for these slides.
-
-The owner found 19 on clear enough, but 17 and 18 had the "what" without the "so what". *checks* is now about the testing
-approach and its blind spots (the individual incidents are only examples). *locks* now draws the deadlock beside the fix; the
-history is in `docs/pr-14-diary.md`, Act I. Both await his review.
+- **Slide 17 (*checks*)** covers the testing approach and its general blind spots. The individual incidents are only examples
+  (owner: "our four most significant weeds may not be as interesting as we think").
+- **Slide 18 (*locks*)** draws the deadlock beside the fix. "Run catalog SQL" on the left is the owner's call. The history is
+  in `docs/pr-14-diary.md`, Act I. *flexibility* (16) points to this slide by number.
+- **Facts corrected:** CSV upload over REST isn't built, though *stack* said it was; the Alembic logger case failed in the
+  suite instead of passing; the schema snapshot's two "catches" were deliberate trials.
+- *close* is titled "The complexity was worth it". The owner may still want to put it in his own words.
 
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
@@ -245,9 +243,7 @@ placeholders and 5's table is a placeholder line; the real content is in `docs/d
 
 | # | item | recorded at | state | next move |
 |---|---|---|---|---|
-| 3 | Conclusion slide (*close*) title | deck README, thesis item: "the complexity was worth it", wording open | Draft: **"The complexity paid for itself"**. Catch: none of the slide's three points says *why*, so the body may need a fourth point, or point 02 reworded, to back up the title. | Owner picks wording |
-| 5 | Vocabulary gap on 16, 17, 18 | deck README, "The vocabulary gap on 16, 17 and 18" | Not started. *checks* needs body work; "stage four" (17) and "invariant" (18) come up with no introduction. Titles for all three are held until the bodies are fixed. | Discuss before drafting |
-| 6 | Every slide ends on a caveat | deck README, "Every content slide ends on a qualifying sentence" | Not started. A structural fix, not a word swap; the same habit as "do not lead with the limit". | Discuss before drafting |
+| 6 | Every slide ends on a caveat | deck README, "Every content slide ends on a qualifying sentence" | Done on 17 on (2027-01-01); earlier slides not started. A structural fix, not a word swap; the same habit as "do not lead with the limit". | Discuss before drafting |
 | 7 | Boltz-2 reruns | `docs/boltz2-rerun-plan.md` | Not started. **Needs the PC's GPU.** Its result could replace the headline 0.09 on *corpus* and *humanization*, so do it before the deck is called finished. | Owner, on the PC |
 
 ### Raised during the slide 2 prose pass (2026-12-13)
@@ -296,9 +292,6 @@ The title pass itself is done (commit `57a8487`). It turned up these follow-ups,
   claim: `app/catalog/interface_kind.py:11`, `app/routers/demo.py:47`, `tests/test_metric_lookup.py:112`
   and `docs/schema-stress-log.md:388` ("every target-less fold"). Owner's call. The precise claim to
   use instead: a heavy–light pairing score outranks every antibody–target complex.
-- **Slide 20, *open*: "Every number here is predicted"** nearly repeats the heading of its own fourth
-  card ("Everything here is predicted"), the same knock-on *stack* had. It also names a four-card
-  slide after one card, and it opens on a limit. Either the card or the title has to change.
 
 ---
 

@@ -218,7 +218,7 @@ was proposed as a plain-English name for ipTM on slide 8; it is the exact overcl
 describes the opposite of what `scripts/dump_schema.py` plus `tests/test_schema_snapshot.py` do:
 the snapshot is regenerated deliberately when the contract changes, and CI fails when it drifted.
 
-- **The vocabulary gap on 16, 17 and 18 (2026-11-10).** `stage` appears on slide 17 and nowhere
+- **Closed 2027-01-01 (slides rewritten, *witness* merged into *checks*): the vocabulary gap on 16, 17 and 18 (2026-11-10).** `stage` appears on slide 17 and nowhere
   else in the deck; `invariant` appears on slide 18 and nowhere else. Both arrive with no
   introduction, which is the same failure that made *lookup* unreadable before it was reframed —
   a reader meets "stage four" and asks what happened to one through three. Slide 16's wording needs
