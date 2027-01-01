@@ -1,22 +1,52 @@
-<section id="locks" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:40px">
+<section id="locks" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:32px">
   <div style="display:flex; flex-direction:column; gap:24px">
     <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Concurrency</p>
-    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Each request needs three locks</h2>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Sharing one lock would freeze the request</h2>
   </div>
-  <p style="font-size:30px; line-height:1.5; color:#4E5B66">All the resolvers in a request share one database session, and the GraphQL library runs many of them at the same time. SQLAlchemy’s documentation says that isn’t safe, so I put a lock around the session. The catalog and the interface kinds have their own locks, because several resolvers can ask for them at once.</p>
-  <div style="display:flex; flex-direction:column; gap:28px">
-    <div style="display:flex; gap:32px; align-items:baseline">
-      <p style="width:440px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:600; color:#12212E">session lock</p>
-      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">The session runs one SQL statement at a time. The lock is private to the class that wraps the session, so a resolver can’t use the session without it.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">Several parts of a GraphQL query run at the same time and share one database session, so they use a lock to take turns. Loading the catalog also needs a lock, so that it only gets loaded once per request.</p>
+  <div style="position:relative; width:1728px; height:440px">
+    <div style="position:absolute; left:0px; top:0px; width:840px; height:440px; background:#FBE6DC; border-radius:14px"></div>
+    <h3 style="position:absolute; left:32px; top:28px; width:776px; font-size:32px; font-weight:600; line-height:1.25; color:#B24A22">If they share one lock</h3>
+    <div style="position:absolute; left:32px; top:92px; width:270px; height:180px; background:#FDFCF9; border:2px solid #B24A22; border-radius:12px; padding:24px 22px; display:flex; flex-direction:column; gap:20px">
+      <p style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Load the catalog</p>
+      <div style="display:flex; gap:10px; align-items:center">
+        <x-icon name="Lock" style="width:28px; height:28px; color:#B24A22"></x-icon>
+        <p style="font-size:26px; font-weight:600; line-height:1.3; color:#B24A22">session lock</p>
+      </div>
     </div>
-    <div style="display:flex; gap:32px; align-items:baseline">
-      <p style="width:440px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:600; color:#12212E">_catalog_lock</p>
-      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">The catalog is loaded once per request, and every resolver after the first one uses the same copy.</p>
+    <div style="position:absolute; left:538px; top:92px; width:270px; height:180px; background:#FDFCF9; border:2px solid #B24A22; border-radius:12px; padding:24px 22px; display:flex; flex-direction:column; gap:20px">
+      <p style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Run its query</p>
+      <div style="display:flex; gap:10px; align-items:center">
+        <x-icon name="Lock" style="width:28px; height:28px; color:#B24A22"></x-icon>
+        <p style="font-size:26px; font-weight:600; line-height:1.3; color:#B24A22">session lock</p>
+      </div>
     </div>
-    <div style="display:flex; gap:32px; align-items:baseline">
-      <p style="width:440px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; font-weight:600; color:#12212E">_interface_kinds_lock</p>
-      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">The interface kinds are also loaded once per request, for all the candidates together.</p>
+    <x-connector x1="310" y1="156" x2="530" y2="156" style="color:#B24A22; border-width:4px"></x-connector>
+    <x-connector x1="530" y1="210" x2="310" y2="210" style="color:#B24A22; border-width:4px"></x-connector>
+    <p style="position:absolute; left:312px; top:114px; width:216px; text-align:center; font-size:24px; line-height:1.2; color:#12212E">waits for query</p>
+    <p style="position:absolute; left:312px; top:224px; width:216px; text-align:center; font-size:24px; line-height:1.2; color:#12212E">waits for lock</p>
+    <p style="position:absolute; left:32px; top:304px; width:776px; font-size:26px; line-height:1.4; color:#12212E">Loading the catalog holds the lock until its query is done, and the query can’t start until the lock is free. The request waits forever, without an error or a timeout.</p>
+    <div style="position:absolute; left:888px; top:0px; width:840px; height:440px; background:#E3EFEC; border-radius:14px"></div>
+    <h3 style="position:absolute; left:920px; top:28px; width:776px; font-size:32px; font-weight:600; line-height:1.25; color:#1F6459">With a lock for each job</h3>
+    <div style="position:absolute; left:920px; top:92px; width:270px; height:180px; background:#FDFCF9; border:2px solid #2F5D8A; border-radius:12px; padding:24px 22px; display:flex; flex-direction:column; gap:20px">
+      <p style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Load the catalog</p>
+      <div style="display:flex; gap:10px; align-items:center">
+        <x-icon name="Lock" style="width:28px; height:28px; color:#2F5D8A"></x-icon>
+        <p style="font-size:26px; font-weight:600; line-height:1.3; color:#2F5D8A">catalog lock</p>
+      </div>
     </div>
+    <div style="position:absolute; left:1426px; top:92px; width:270px; height:180px; background:#FDFCF9; border:2px solid #1F6459; border-radius:12px; padding:24px 22px; display:flex; flex-direction:column; gap:20px">
+      <p style="font-size:28px; font-weight:600; line-height:1.25; color:#12212E">Run its query</p>
+      <div style="display:flex; gap:10px; align-items:center">
+        <x-icon name="Lock" style="width:28px; height:28px; color:#1F6459"></x-icon>
+        <p style="font-size:26px; font-weight:600; line-height:1.3; color:#1F6459">session lock</p>
+      </div>
+    </div>
+    <x-connector x1="1198" y1="156" x2="1418" y2="156" style="color:#1F6459; border-width:4px"></x-connector>
+    <x-connector x1="1418" y1="210" x2="1198" y2="210" style="color:#1F6459; border-width:4px"></x-connector>
+    <p style="position:absolute; left:1200px; top:114px; width:216px; text-align:center; font-size:24px; line-height:1.2; color:#12212E">starts query</p>
+    <p style="position:absolute; left:1200px; top:224px; width:216px; text-align:center; font-size:24px; line-height:1.2; color:#12212E">returns rows</p>
+    <p style="position:absolute; left:920px; top:304px; width:776px; font-size:26px; line-height:1.4; color:#12212E">The query uses a different lock, so it can run while the catalog is still holding its own. The catalog finishes loading, and both locks are released.</p>
   </div>
-  <p style="font-size:28px; line-height:1.5; color:#4E5B66">Sharing one lock between all three wouldn’t work. Loading the catalog means running a SQL statement, which needs the session lock. If they were the same lock, the request would end up waiting on itself forever, without an error or a timeout. We have tests that combine the locks on purpose, to confirm that the request really does hang.</p>
+  <p style="font-size:28px; line-height:1.45; color:#4E5B66">An earlier version had a single lock. Its catalog query had to skip that lock to avoid freezing, and the only safeguard was a comment in the code. Now each job has its own lock, including the interface kinds, which load the same way. Two tests go back to a shared lock on purpose, and check that the request freezes.</p>
 </section>

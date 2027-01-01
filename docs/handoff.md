@@ -191,6 +191,10 @@ over REST isn't built (*stack* said it was), the Alembic logger case failed in t
 and the two things the schema snapshot "caught" were deliberate trials. If adopted, this settles items 3, 5 and 6 below
 for these slides.
 
+The owner found 19 on clear enough, but 17 and 18 had the "what" without the "so what". *checks* is now about the testing
+approach and its blind spots (the individual incidents are only examples). *locks* now draws the deadlock beside the fix; the
+history is in `docs/pr-14-diary.md`, Act I. Both await his review.
+
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
