@@ -183,6 +183,14 @@ keys need only a catalog row; three also need the interface kind).
 **Next, from the owner (2026-12-31): the slides after 16 all need work**, and the deck needs a diet later because it
 is getting long.
 
+**2027-01-01: diet and voice pass on slides 17 on, on branches, NOT in the live deck or on `portfolio-deck`.**
+`claude/project-thread-vuvnkf` has the diet (*witness* merged into *checks*; *stack* and *snapshot* moved to the appendix).
+`claude/deck-voice-17-on` branches from it and rewrites *checks* through *snapshot* in the owner's voice; he hasn't reviewed
+the wording. Preview: <https://claude.ai/artifact/ATzwxi38ZCseE34c4StHsx>. Three facts were corrected on the way: CSV upload
+over REST isn't built (*stack* said it was), the Alembic logger case failed in the suite rather than passing (row dropped),
+and the two things the schema snapshot "caught" were deliberate trials. If adopted, this settles items 3, 5 and 6 below
+for these slides.
+
 **One slide per thread from 2026-12-18** (owner): each slide is elaborate enough to deserve its own. Recipe: wrap the `<section>` in a 1920×1080 page, `page.goto` a `file://` URL,
 `document.fonts.ready`, screenshot, attach. Archivo is a Google Font and a cloud session cannot reach
 `fonts.googleapis.com`, so the real typeface needs the two variable TTFs as local files, declared with
