@@ -407,6 +407,27 @@ match, so the classification isn't running off stale metadata.
    **recipe-DAG provenance** (which module consumed which chains) — see `recipe-topology-note.md`.
 3. `bool_or` over an empty group returns **NULL, not false** (LEFT JOIN), which would fall through the
    `CASE` and mislabel a chainless candidate — guarded with a leading `count(cc.id) = 0` branch.
+4. **The `CASE` never checks for a heavy chain.** A candidate with light, target, or light + target
+   and no heavy chain would be labeled `antibody-target complex` or `antibody only (H/L pairing)`.
+   None exist in the corpus, and in studies like these a heavy chain is the minimum to fold
+   (the owner's domain rule, slide 11). Open, not started; see item 5 for what fixing it costs.
+
+**Heavy + target is a case to watch for, not a one-off (recorded 2027-01-02 at the owner's request).**
+The corpus has exactly one `H/T` candidate, the de novo nanobody (ipTM ≈ 0.40, `docs/demo-biology.md`),
+and the `CASE` files it as a complex only because the `TARGET` branch comes before the `LIGHT` branch.
+A new recipe or a new binder format could bring it back, or bring a combination the four branches
+don't anticipate. This is where the flexibility claim is tested:
+
+5. **What a new chain combination costs.** `interface_kind` is computed by the view, not stored, so
+   no table or column changes and no candidate is re-imported. It still takes four coordinated edits:
+   a new `CASE` arm (a migration that replaces the view, plus `sql/candidate_summary.sql`, which
+   `scripts/check_view_migration.py` holds in step), a new `InterfaceKind` member, and `INTERFACE`
+   rows for it under every interface-dependent heading in `seed/catalog.json`. `InterfaceKind`'s values
+   must match the `CASE` strings byte for byte; `tests/test_interface_kind.py` and
+   `app/catalog/invariants.py` fail loudly if any of the four is missed.
+6. **The `H/T` vs `H/L/T` gap (limit 1) has a planned measurement.** Boltz-2 computes a score for every
+   pair of chains, which the export drops. `docs/boltz2-rerun-plan.md` reruns the two `H/L/T` folds on
+   the PC's GPU to recover heavy ↔ HER2 on its own, the number an `H/T` fold reports directly.
 
 ---
 

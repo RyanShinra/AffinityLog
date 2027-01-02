@@ -1,0 +1,21 @@
+<section id="open" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:56px">
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Future work</p>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Known issues and next steps</h2>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:44px">
+    <div style="display:flex; gap:32px; align-items:baseline">
+      <p style="width:520px; font-size:30px; font-weight:600; color:#12212E">Deleting a candidate could break a request</p>
+      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">Each SQL statement in a request sees the latest data, even if it changed partway through. If a candidate were deleted between two of those statements, the API would return null for the whole list. Nothing in the app deletes candidates yet, so it can’t happen today, but it should be fixed before I add that feature (GitHub issue 17).</p>
+    </div>
+    <div style="display:flex; gap:32px; align-items:baseline">
+      <p style="width:520px; font-size:30px; font-weight:600; color:#12212E">Some requests run too many SQL queries</p>
+      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">Asking for all 14 candidates with their experiment names takes 58 queries. That’s fine on a local database with 14 rows, but it wouldn’t be with thousands. The API could run far fewer by only loading the fields that were asked for.</p>
+    </div>
+    <div style="display:flex; gap:32px; align-items:baseline">
+      <p style="width:520px; font-size:30px; font-weight:600; color:#12212E">The scores haven’t been tested in a lab</p>
+      <p style="flex:1; font-size:28px; line-height:1.45; color:#4E5B66">Every score in this project is a prediction from a model. I don’t have lab measurements to compare them to.</p>
+    </div>
+  </div>
+  <p style="position:absolute; right:96px; bottom:64px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6C7A85">19</p>
+</section>

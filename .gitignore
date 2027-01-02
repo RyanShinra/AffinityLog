@@ -23,3 +23,5 @@ htmlcov/
 # as "HTML Extracts/render-assets.tar.gz". The scrapers only read the .html files, so the
 # raw sidecars are redundant in git; keep them locally, restore from the tarball if needed.
 HTML Extracts/*_files/
+Jennifer NYT reaching out.rtf
+Inquiry to Zak.rtf

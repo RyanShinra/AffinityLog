@@ -1,0 +1,18 @@
+<section id="checks" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:44px">
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Testing</p>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">How we test, and what the tests can miss</h2>
+  </div>
+  <p style="font-size:30px; line-height:1.45; color:#4E5B66">A lot of this project depends on SQL, so the database tests run against a real copy of Postgres instead of a mock. Each run starts a new, empty database and throws it away at the end. That catches a lot, but we still found mistakes while every test was passing. These are the blind spots behind them.</p>
+  <table style="font-family:Archivo, Tahoma, Arial, sans-serif; font-size:28px; color:#1B2A36; border:1px solid #DFDDD6">
+    <tr>
+      <th style="width:28%; text-align:left; color:#4E5B66; padding:22px 20px">Blind spot</th>
+      <th style="width:38%; text-align:left; color:#4E5B66; padding:22px 20px">How it happened here</th>
+      <th style="width:34%; text-align:left; color:#4E5B66; padding:22px 20px">How to catch it</th>
+    </tr>
+    <tr><td style="padding:22px 20px"><b>A test can pass without checking anything</b></td><td style="padding:22px 20px">After a refactor, one test was looping over an empty list. It ran zero times and passed.</td><td style="padding:22px 20px">Break the code on purpose, and make sure the test fails.</td></tr>
+    <tr><td style="padding:22px 20px"><b>A test can repeat our own wrong assumption</b></td><td style="padding:22px 20px">Four tests for error messages used a made-up error that GraphQL never produces.</td><td style="padding:22px 20px">Cause a real error, and check what the API sends back.</td></tr>
+    <tr><td style="padding:22px 20px"><b>Test data is simpler than real data</b></td><td style="padding:22px 20px">We thought the table of structure files was empty. It was empty in the test data, but the real database had eleven rows.</td><td style="padding:22px 20px">Run the finished API against the full set of real results.</td></tr>
+  </table>
+  <p style="position:absolute; right:96px; bottom:64px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6C7A85">17</p>
+</section>

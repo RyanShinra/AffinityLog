@@ -1,0 +1,10 @@
+<section id="snapshot" data-transition="fade" style="background:#F7F6F3; color:#1B2A36; font-family:Archivo, Tahoma, Arial, sans-serif; padding:96px; display:flex; flex-direction:column; gap:48px">
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <p style="font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B24A22">Appendix</p>
+    <h2 style="font-size:64px; font-weight:600; line-height:1.1; color:#12212E">Catching accidental API changes</h2>
+  </div>
+  <p style="font-size:32px; line-height:1.5; color:#4E5B66">Strawberry generates the GraphQL schema from the type annotations in my Python code. It’s convenient, but it also means that changing a type deep in the code can change the public API, and I might not notice.</p>
+  <p style="font-size:32px; line-height:1.5; color:#4E5B66">So I keep a copy of the generated schema in the repo, in <b>schema.graphql</b>. One of the tests compares that copy to the schema that Strawberry generates from the current code, and CI fails if they’re different.</p>
+  <p style="font-size:32px; line-height:1.5; color:#4E5B66">When I do want to change the API, I run a script to update the copy, and the change shows up in the pull request. To make sure the test worked, we tried adding an extra field and a custom scalar type, and it caught both.</p>
+  <p style="position:absolute; right:96px; bottom:64px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6C7A85">23</p>
+</section>
