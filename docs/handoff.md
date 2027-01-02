@@ -209,7 +209,7 @@ article's worth of width is the difference between one line and two at 64px.
 and *models* moved whole, but *corpus* moved only its `<table>`, so a whole-file copy would restore
 5's old title and callout. Keep the whole/partial list in one place (the companion `deck.json`), fail
 loudly when a placeholder is not found exactly once, and write to a build folder, never over the
-placeholders on the working branch. Not written yet; needed only once the prose is final.
+placeholders on the working branch. Written 2027-01-02: `docs/deck/assemble.py` (usage in its docstring).
 
 Slide 3 (*terms*) wording agreed 2026-12-11 and published 2026-12-12 (four edits: chains "mean" not "measure" and "prediction" not "simulation"; HER2's dangling "which"; "one tool" not "one model"; humanization). Slide 4's reworded cards are live too. Whether the bio-research warning has cleared is unconfirmed: the owner will recheck both slides and report the exact text if it persists.
 

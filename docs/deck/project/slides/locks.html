@@ -49,4 +49,5 @@
     <p style="position:absolute; left:920px; top:304px; width:776px; font-size:26px; line-height:1.4; color:#12212E">The query uses a different lock, so it can run while the catalog is still holding its own. The catalog finishes loading, and both locks are released.</p>
   </div>
   <p style="font-size:28px; line-height:1.45; color:#4E5B66">An earlier version had a single lock. Its catalog query had to skip that lock to avoid freezing, and the only safeguard was a comment in the code. Now each job has its own lock, including the interface kinds, which load the same way. Two tests go back to a shared lock on purpose, and check that the request freezes.</p>
+  <p style="position:absolute; right:96px; bottom:64px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6C7A85">18</p>
 </section>

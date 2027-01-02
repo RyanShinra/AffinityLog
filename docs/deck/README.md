@@ -67,6 +67,10 @@ raising, so a stray property simply does nothing.
   that does not fit overflows, so tall slides need the arithmetic done rather than guessed.
 - A `<div>` is invisible until it has a `background`, `border` or `box-shadow`.
 - `position:absolute` pins a child to the slide; everything else flows.
+- **Slide numbers are typed by hand** (2027-01-02): a pinned `<p>` at `right:96px; bottom:64px` on every
+  slide but the cover. This deck has no shared CSS, so the format's counter isn't available. Reordering,
+  adding or removing a slide means renumbering the ones after it. The companion deck's *terms* and
+  *models* carry their own copy, since `assemble.py` swaps those two in whole.
 - A footer sits at `bottom:64px` and its slide takes `padding:96px 96px 160px`, leaving 1728×824.
   **A pinned footer's own `left` and `width` do not follow the padding**, so they are set to
   `left:96px; width:1728px` by hand. Move the margin and those have to move with it.

@@ -6,4 +6,5 @@
   <p style="font-size:32px; line-height:1.5; color:#4E5B66">Strawberry generates the GraphQL schema from the type annotations in my Python code. It’s convenient, but it also means that changing a type deep in the code can change the public API, and I might not notice.</p>
   <p style="font-size:32px; line-height:1.5; color:#4E5B66">So I keep a copy of the generated schema in the repo, in <b>schema.graphql</b>. One of the tests compares that copy to the schema that Strawberry generates from the current code, and CI fails if they’re different.</p>
   <p style="font-size:32px; line-height:1.5; color:#4E5B66">When I do want to change the API, I run a script to update the copy, and the change shows up in the pull request. To make sure the test worked, we tried adding an extra field and a custom scalar type, and it caught both.</p>
+  <p style="position:absolute; right:96px; bottom:64px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#6C7A85">23</p>
 </section>

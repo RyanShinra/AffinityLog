@@ -261,8 +261,8 @@ The tab groups are the ipTM problem made visible: the ~0.95 scores in the middle
 better binders, they are folds with no target in them. Hover any column header for what the metric
 means and how it misleads.
 
-> Structures are read from `experiment_results/` on disk. Running the app inside Docker needs that
-> directory bind-mounted, or `/demo/pdb/{id}` will 404 — see the open items below.
+> Structures are read from `experiment_results/` on disk; `docker-compose.yml` mounts it read-only into
+> the app container.
 
 ### Tests
 
@@ -292,7 +292,7 @@ There is deliberately no `TEST_DATABASE_URL` escape hatch — see CLAUDE.md for 
 | `scripts/` | loaders, the score-key extractor, and the HTML provenance scrapers |
 | `docs/schema-stress-log.md` | **the most interesting file in the repo** — a running log of what each experiment revealed about the schema, including the ipTM finding |
 | `docs/demo-biology.md` | the biology, written for a software engineer |
-| `docs/deck/` | the project overview deck — sixteen slides covering the whole project, and the source of record for the published copy |
+| `docs/deck/` | the project overview deck — twenty slides plus a three-slide appendix covering the whole project, and the source of record for the published copy |
 
 ---
 
@@ -300,11 +300,10 @@ There is deliberately no `TEST_DATABASE_URL` escape hatch — see CLAUDE.md for 
 
 Kept here rather than in a private list, because a portfolio repo should be honest about its edges:
 
-- **GraphQL and REST ingestion are not implemented** (see above).
+- **REST ingestion (CSV upload) is not implemented** (see above).
 - **Recipe topology is lossy.** `recipe_modules` records *which* modules a recipe used, not how they
   were wired. The real DAG edges are recoverable from archived HTML (`scrape_recipe_dag`) but need a
   schema decision first — `docs/recipe-topology-note.md`.
-- **`experiment_results/` is not bind-mounted** in `docker-compose.yml`, so structures 404 in Docker.
 - **`targets` / `projects` / `recipes` have no unique constraint on `name`**, so their loaders use
   look-then-insert instead of a real upsert.
 - **Benchmark tables are empty.** AWS publishes per-metric validation statistics across ~195 pages;
